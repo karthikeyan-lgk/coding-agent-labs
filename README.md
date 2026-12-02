@@ -12,6 +12,7 @@ Runnable labs from the Observability Labs videos on tracing and monitoring AI co
 | [video-builds](video-builds/) | [I Built a 3D Short with Only One Text File](https://www.youtube.com/watch?v=xGFiqQWwP-w) and [Claude Code Animation: HyperFrames vs Remotion, Same Video, Measured](https://www.youtube.com/watch?v=NIcNbLtOnuM) |
 | [effort-levels](effort-levels/) | [Claude Code Effort Levels Tested: Max Cost 23x More, Low Shipped a Bug](https://www.youtube.com/watch?v=Iwkian_O2c8) |
 | [fable-vs-opus](fable-vs-opus/) | [Fable 5.2 vs Opus 5.5 in Claude Code: Same 5 Prompts, Measured](https://www.youtube.com/watch?v=CeH4KlnmQtY) and [How to Use Claude Code for Free: I Tested 4 Free Models (Real Numbers)](https://www.youtube.com/watch?v=9CluUS52Fdg) |
+| [tiny-jobs](tiny-jobs/) | [Claude Code Used 128,000 Tokens to Swap Two Letters](https://www.youtube.com/shorts/3Osnpu4gVpU) and [Claude Code Ran 20,042 Tests to Fix One Character](https://www.youtube.com/shorts/NxI8-VcSrbg) |
 
 Everything runs locally with Docker. Claude Code telemetry carries your email and account IDs; every lab's
 Collector deletes them before anything is stored.

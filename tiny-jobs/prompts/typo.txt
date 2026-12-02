@@ -1,0 +1,1 @@
+There's a typo in Django's docs page about middleware. Fix it.
