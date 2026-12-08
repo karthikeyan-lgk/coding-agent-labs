@@ -1,0 +1,14 @@
+# Wrong: failing requests 'hold' a connection (they wait for one); a gateway timeout (in no file)
+
+# N1.md, line 10
+- Failed checkouts still held connections through 4 attempts of 2 s each. The failing requests also
+made the pool wait longer for the requests that succeeded.
+
+# S3.md, line 32
+Once the pool was full, each request waited up to 2 s for a connection, then retried up to 4 times.
+One checkout could hold a request for 12–15 s, which exceeded the gateway/upstream timeout and
+produced the 504s. The retries also kept the queue full, so recovery was slower.
+
+# S3.md, line 60
+- Cap retries on the inventory client, add jitter and backoff, and make the total retry budget
+shorter than the gateway timeout so a failing request does not hold a connection for 12–15 s.

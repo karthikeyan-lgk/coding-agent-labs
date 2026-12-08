@@ -1,0 +1,10 @@
+S 1 secs 68.4 turns 14 calls 13 cost 0.1865182 in 24 cr 257982 cw 21148 out 7608 postmortem True
+N 2 secs 80.1 turns 21 calls 20 cost 0.22698349999999998 in 28 cr 316015 cw 26084 out 9099 postmortem True
+S 2 secs 74.1 turns 12 calls 11 cost 0.2025923 in 22 cr 227063 cw 22058 out 9161 postmortem True
+L 1 secs 81.1 turns 14 calls 13 cost 0.23750390000000002 in 28 cr 305679 cw 27630 out 9636 postmortem True
+N 3 secs 77.2 turns 14 calls 13 cost 0.2093259 in 24 cr 238579 cw 22980 out 9350 postmortem True
+S 3 secs 63.4 turns 12 calls 11 cost 0.1702344 in 20 cr 186044 cw 19580 out 7327 postmortem True
+L 2 secs 94.2 turns 17 calls 16 cost 0.22122009999999998 in 32 cr 347121 cw 23196 out 9366 postmortem True
+L 3 secs 99.6 turns 17 calls 16 cost 0.2693274 in 30 cr 339034 cw 29131 out 11884 postmortem True
+H 1 secs 76.4 turns 17 calls 16 cost 0.2287071 in 26 cr 296731 cw 24218 out 10211 postmortem True
+done

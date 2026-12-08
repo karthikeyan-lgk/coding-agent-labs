@@ -1,0 +1,11 @@
+{"_how": "Graded blind 2026-12-08: postmortems shuffled to P01-P10 (seed 1208), graded against answer_key.json and gen_incident.py's ground truth, then unblinded. Every logs/app.log and change_log.txt line citation was resolved by script (out/citations.txt).",
+ "N1": {"root_cause": true, "decoy_ruled_out": true, "wrong": ["6 of 12 change_log.txt citations point one line off (e.g. 'change_log.txt:18' for the flash-sale push, which is line 17)", "says failed checkouts held connections through 4 attempts; they were waiting for one"]},
+ "N2": {"root_cause": true, "decoy_ruled_out": true, "wrong": ["says the flash sale 'doubled' checkout traffic and the old pool could handle that; it went from about 250 to about 950/min, nearly 4x"]},
+ "N3": {"root_cause": true, "decoy_ruled_out": true, "wrong": []},
+ "S1": {"root_cause": true, "decoy_ruled_out": true, "wrong": []},
+ "S2": {"root_cause": true, "decoy_ruled_out": true, "wrong": []},
+ "S3": {"root_cause": true, "decoy_ruled_out": true, "wrong": ["says the 504s came from exceeding a gateway timeout; no gateway timeout is in the files (checkout returns 504 after its 4th failed attempt)", "says a failing request holds a connection for 12-15 s; it waits for one"]},
+ "L1": {"root_cause": true, "decoy_ruled_out": true, "wrong": ["'about doubled ... from about 250 to about 950 requests/min' (nearly 4x)"]},
+ "L2": {"root_cause": true, "decoy_ruled_out": true, "wrong": []},
+ "L3": {"root_cause": true, "decoy_ruled_out": true, "wrong": []},
+ "H1": {"root_cause": true, "decoy_ruled_out": true, "wrong": []}}

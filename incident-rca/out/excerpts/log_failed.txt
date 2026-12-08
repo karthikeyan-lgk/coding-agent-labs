@@ -1,0 +1,13 @@
+# logs/app.log:61218
+  "ts": "2026-11-20T14:01:34.990Z"
+  "service": "checkout"
+  "level": "ERROR"
+  "msg": "checkout failed"
+  "instance": "checkout-7d9f-1"
+  "version": "4.12.0"
+  "order_id": "ord_3334d39341"
+  "status": 504
+  "error": "upstream request timeout"
+  "duration_ms": 12731
+  "attempts": 4
+  "trace_id": "9ae53c31bc03edf7686b90debb01c2a6"

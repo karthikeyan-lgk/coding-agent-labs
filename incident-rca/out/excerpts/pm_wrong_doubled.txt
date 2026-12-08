@@ -1,0 +1,16 @@
+# Wrong: 'doubled' (checkouts went from about 250 to about 950 a minute)
+
+# N2.md, line 4
+At 13:58 UTC checkout v4.12.0 cut the inventory client connection pool from 64 to 8, with a 2000 ms
+acquire timeout and up to 4 attempts. At 14:00 the flash-sale push roughly doubled checkout traffic.
+The 8-connection pool could not carry it, so requests queued, timed out and retried, and checkouts
+began failing with 504s. Inventory was healthy throughout, and the cause is the checkout config
+change.
+
+# L1.md, line 38
+Checkout traffic about doubled at 14:00, from about 250 to about 950 requests/min. The 4.11.2 pool
+of 64 absorbed the earlier load (pool usage was 0–2). The pool of 8 could not absorb the new load,
+and the first pool-wait timeout appeared 19 seconds after the jump. The files do not show what
+caused the traffic increase, or whether it was a campaign, a retry storm or something else. The
+rollout at 13:58 and the surge at 14:00 were two minutes apart. That timing is why the incident
+looks like a sudden event at 14:02 and not at 13:58.

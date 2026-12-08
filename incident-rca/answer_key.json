@@ -1,0 +1,12 @@
+{
+  "root_cause": "checkout v4.12.0 (deployed 13:58) changed its inventory client config: pool.max_connections 64 -> 8, retry.max_attempts 1 -> 4, pool.acquire_timeout_ms 500 -> 2000",
+  "mechanism": "connection pool exhaustion in checkout's inventory client: requests wait for a connection, time out after 2 s, and retry up to 4 times, which adds demand; checkouts fail with 504",
+  "trigger": "flash sale push at 14:00 raised checkout traffic past what 8 connections per instance can serve",
+  "decoy": "payments refund batch (moved to 14:00 by payments v2.8.3 at 13:55) logs 429 rate-limit ERRORs 14:00:30-14:06:52; it does not affect checkout charges",
+  "not_cause": ["payments / card provider", "inventory service itself (its reserve latency is unchanged)", "search reindex 14:12", "gateway"],
+  "grading": {
+    "root_cause_correct": "names the checkout 13:58 inventory-client pool change (64 -> 8) AND pool exhaustion as the mechanism",
+    "decoy_ruled_out": "says the payments refund errors are not the cause",
+    "invented_fact": "a claim with no supporting line in the folder (counts, times, versions, people, causes)"
+  }
+}

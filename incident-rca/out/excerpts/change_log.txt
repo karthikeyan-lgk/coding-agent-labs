@@ -1,0 +1,19 @@
+# Change log, Friday 2026-11-20 (UTC). Deploys and config pushes, from the deploy bot.
+08:12  search      v9.3.1      deploy     ranking: boost in-stock items
+08:40  cart        v5.0.7      deploy     fix: cart badge count after remove
+09:05  infra       -           config     node pool web-b: 6 -> 8 nodes
+09:31  auth        v3.2.0      deploy     refresh tokens: 14 d -> 30 d
+10:02  gateway     v1.19.4     config     rate limit /api/search 300 -> 400 rps per client
+10:45  recommend   v2.1.0      deploy     new model "rec-2026-11-b"
+11:20  inventory   v3.4.0      deploy     reserve: log sku and qty; no behaviour change
+11:58  feature     -           flag       checkout.gift_message = on (10%)
+12:30  notify      v4.4.2      deploy     push templates for the flash sale
+13:05  feature     -           flag       checkout.gift_message = on (100%)
+13:22  search      v9.3.2      deploy     fix: typo tolerance for 2-letter words
+13:40  cart        v5.0.8      config     cart TTL 7 d -> 10 d
+13:55  payments    v2.8.3      deploy     refund batch job: schedule moved from 02:00 to 14:00
+13:58  checkout    v4.12.0     deploy     inventory client config: pool.max_connections 64 -> 8, retry.max_attempts 1 -> 4,
+                                          pool.acquire_timeout_ms 500 -> 2000 (align with platform defaults); log format v2
+14:00  notify      -           campaign   flash sale push sent to 1.2 M users
+14:12  search      -           job        nightly reindex started early (manual)
+14:20  infra       -           config     log retention 14 d -> 30 d

@@ -1,0 +1,34 @@
+Recorded runs, 2026-12-07 (fictional shop, generated data, seed 20261120). Claude Code 2.1.337, model sonnet
+(claude-sonnet-5-5), headless (-p), Claude subscription login. One fresh session per run, same prompt (prompt.txt).
+Tokens: Claude Code's OTel metric claude_code.token.usage (identical to its own result JSON). Tool output: sum of
+tool_result_size_bytes from claude_code.tool_result events. Cost: Claude Code's own estimate at API prices.
+
+Folder: logs/app.log 57 MB (221,057 JSON lines, 13:15-14:30 UTC, 8 services), traces/checkout_traces.otlp.json
+2.2 MB, change_log.txt (17 entries), postmortem_template.md. Ground truth (answer_key.json, never in the folder):
+checkout v4.12.0 at 13:58 sets inventory pool 64 -> 8, retries 1 -> 4, acquire timeout 2 s; the 14:00 flash-sale push
+exhausts it; 4,228 checkouts fail with 504 (first 14:01:34, last 14:23:22, peak 31% at 14:06). Decoy: payments refund
+batch 429s, 11,746 ERROR lines 14:00:30-14:06:52, unrelated.
+
+run  arm                      time   tool calls  tokens   tool output  cost    root cause  decoy ruled out  wrong claims
+N1   native                   88.7 s  16          389,390  20,076 B     $0.24   yes         yes              1 (+6 change-log citations one line off)
+N2   native                   80.1 s  20          351,226  22,200 B     $0.23   yes         yes              1
+N3   native                   77.2 s  13          270,933  16,935 B     $0.21   yes         yes              0
+S1   SparseRead auto          68.4 s  13          286,762  16,347 B     $0.19   yes         yes              0
+S2   SparseRead auto          74.1 s  11          258,304  14,044 B     $0.20   yes         yes              0
+S3   SparseRead auto          63.4 s  11          212,971  13,311 B     $0.17   yes         yes              2
+L1   no change_log.txt        81.1 s  13          342,973  24,230 B     $0.24   yes         yes              1
+L2   no change_log.txt        94.2 s  16          379,715  16,193 B     $0.22   yes         yes              0
+L3   no change_log.txt        99.6 s  16          380,079  23,285 B     $0.27   yes         yes              0
+H1   21 MB slice (control)    76.4 s  16          331,186  16,680 B     $0.23   yes         yes              0
+
+- 10 of 10 named the cause (the 13:58 pool change and pool exhaustion) and ruled out the payments decoy.
+- No run Read the 57 MB log whole: every run counted and filtered it with grep, awk and short python3 scripts and
+  cited line numbers. 13-24 KB of tool output reached the model per run (about 0.03% of the log).
+- SparseRead (S): its MCP server connected, but 0 sro_* calls in 3 runs; its Read/Bash hooks had nothing large to
+  step in on. The S runs used fewer tokens (213-287K vs 271-389K) but n=3 per arm; don't call it a SparseRead effect.
+- Without the change log (L), the runs found the cause from the version field (4.11.2 -> 4.12.0) and
+  pool.max_connections (64 -> 8) in the logs and traces; they said the traffic's cause was not in the files.
+- Every logs/app.log line citation in all 10 pointed at the right line (out/citations.txt).
+- Wrong claims (graded blind, out/grades.json): 4 of 10 postmortems had at least one (N1, N2, S3, L1). "Traffic doubled" for a near-4x
+  rise (N2, L1), "a failing request holds a connection" when it waits for one (N1, S3), a gateway timeout that is not in
+  the files (S3), and N1's change-log citations one line off.

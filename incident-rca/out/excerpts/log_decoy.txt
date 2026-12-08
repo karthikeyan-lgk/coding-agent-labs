@@ -1,0 +1,16 @@
+# logs/app.log:55588
+  "ts": "2026-11-20T14:00:30.066Z"
+  "service": "payments"
+  "level": "ERROR"
+  "msg": "refund failed"
+  "job": "refund-batch"
+  "instance": "payments-9a1e-2"
+  "refund_id": "rf_a157707db1"
+  "provider": "cardco"
+  "http_status": 429
+  "retry_in_ms": 2000
+  "stack":
+     ProviderRateLimitError: 429 Too Many Requests
+       at CardProviderClient.refund (provider/client.go:212)
+       at RefundWorker.process (jobs/refunds.go:88)
+       at BatchRunner.run (jobs/runner.go:51)

@@ -1,0 +1,8 @@
+# Wrong: change_log.txt:18 is the search reindex; the flash-sale push is line 17
+
+# N1.md, line 35
+The 14:00 flash-sale push (`change_log.txt:18`) sent 1.2 M users to the site. Checkout traffic rose
+from about 250/min to about 900-960/min of successful requests, plus the retried and failing ones.
+That demand is above what 8 connections per instance can serve. The pool change was already live
+from 13:58 but did no harm at 250/min, so the change and the traffic spike together produced the
+failures.

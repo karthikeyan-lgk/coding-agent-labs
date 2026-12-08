@@ -1,0 +1,8 @@
+# logs/app.log, checkout's 'inventory client pool' lines (fields shortened)
+45155: 13:51:45.019 checkout "inventory client pool" version=4.11.2 in_use=4 max=64 waiting=0
+52032: 13:57:45.013 checkout "inventory client pool" version=4.11.2 in_use=2 max=64 waiting=0
+52603: 13:58:15.006 checkout "inventory client pool" version=4.12.0 in_use=2 max=8 waiting=0
+54157: 13:59:30.002 checkout "inventory client pool" version=4.12.0 in_use=2 max=8 waiting=0
+55583: 14:00:30.022 checkout "inventory client pool" version=4.12.0 in_use=7 max=8 waiting=2
+64281: 14:02:00.019 checkout "inventory client pool" version=4.12.0 in_use=7 max=8 waiting=6
+64288: 14:02:00.049 checkout "inventory client pool" version=4.12.0 in_use=7 max=8 waiting=20
