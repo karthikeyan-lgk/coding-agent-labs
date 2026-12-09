@@ -1,0 +1,3 @@
+1. North region Q3 2026 delivered revenue: 8,353,866.43 (source: sales.csv rows with region = North, order_date 2026-07-01 to 2026-09-30 inclusive, status = delivered; 11,222 matching rows; revenue = qty x unit_price x (1 - discount), summed)
+2. Top three SKUs by units sold in 2026, excluding cancelled: SKU-41071 (55,212 units), SKU-46048 (43,224), SKU-21647 (36,506) (source: rows with order_date in 2026 and status not cancelled, units summed per SKU; returned and in_transit rows included)
+3. ORD-10012314: order date 2025-07-13, status cancelled (source: single row at file line 430,332, header = line 1: ORD-10012314,2025-07-13,North,partner,SKU-96808,7,147.89,0.2,cancelled)

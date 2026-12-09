@@ -1,0 +1,22 @@
+Read  report.pdf  pages 1-5
+   -> 5 x image/jpeg
+Read  report.pdf  pages 6-15
+   -> 10 x image/jpeg
+Read  report.pdf  pages 16-25
+   -> 10 x image/jpeg
+Read  report.pdf  pages 26-35
+   -> 10 x image/jpeg
+Read  report.pdf  pages 36-55
+   -> 20 x image/jpeg
+Read  report.pdf  pages 240-259
+   -> 20 x image/jpeg
+Read  report.pdf  pages 260-275
+   -> 16 x image/jpeg
+Read  report.pdf  pages 56-75
+   -> 20 x image/jpeg
+Read  report.pdf  pages 76-95
+   -> 20 x image/jpeg
+Read  report.pdf  pages 96-115
+   -> 20 x image/jpeg
+Read  report.pdf  pages 116-135
+   -> 20 x image/jpeg

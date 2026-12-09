@@ -1,0 +1,5 @@
+Using sales.csv in this folder, answer these three questions. Write the three answers to answers.md, one per line, and say where in the file each one came from (the rows or the filter you used).
+
+1. What was the total revenue for the North region in Q3 2026 (July to September), counting only orders with status "delivered"? Revenue for a row is qty x unit_price x (1 - discount).
+2. Which three SKUs sold the most units in 2026, not counting cancelled orders?
+3. What are the order date and status of order ORD-10012314?

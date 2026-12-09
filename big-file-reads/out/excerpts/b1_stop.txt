@@ -1,0 +1,11 @@
+I can't answer the questions yet. Searching `report.pdf` directly found nothing, because PDF
+text is compressed. The tool that would extract it (`pdftotext`) needs your approval, and
+that approval was not granted.
+
+Could you do one of these?
+- Approve a `pdftotext -layout report.pdf /tmp/report.txt` command. I would then search the
+  text for "Northgate", "recall" and "fuel cost" and read only those pages.
+- Let me read the PDF with the Read tool, page by page. That goes against your "search
+  before reading" instruction, so I won't do it without your say-so.
+
+I haven't written `answers.md`, and I won't guess at the answers.

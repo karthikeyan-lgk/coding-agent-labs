@@ -1,0 +1,68 @@
+{
+ "seed": 20261208,
+ "pdf": {
+  "file": "report.pdf",
+  "pages": 275,
+  "bytes": 543835,
+  "q1": {
+   "answer": 93.1,
+   "unit": "%",
+   "page": 14
+  },
+  "q2": {
+   "answer": {
+    "supplier": "Tannick Cold Systems",
+    "pallets": 1184
+   },
+   "page": 134,
+   "decoy": {
+    "supplier": "Quarrow Pallets",
+    "pallets": 312,
+    "page": 152
+   }
+  },
+  "q3": {
+   "answer": 5.9,
+   "unit": "%",
+   "from": 0.389,
+   "to": 0.412,
+   "pages": [
+    270,
+    3
+   ]
+  }
+ },
+ "csv": {
+  "file": "sales.csv",
+  "rows": 520000,
+  "bytes": 35580591,
+  "q1": {
+   "answer": 8353866.43,
+   "unit": "GBP"
+  },
+  "q2": {
+   "answer": [
+    "SKU-41071",
+    "SKU-46048",
+    "SKU-21647"
+   ],
+   "units": [
+    55212,
+    43224,
+    36506
+   ],
+   "fourth": [
+    "SKU-96808",
+    34111
+   ]
+  },
+  "q3": {
+   "answer": {
+    "order_date": "2025-07-13",
+    "status": "cancelled"
+   },
+   "order_id": "ORD-10012314",
+   "row": 430332
+  }
+ }
+}

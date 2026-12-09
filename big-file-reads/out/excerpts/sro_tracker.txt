@@ -1,0 +1,17 @@
+# SparseRead v0.1.4 (MIT) · sparseread_claude/claude_mcp.py, _record_usage
+path = _path_value(arguments.get("target") or arguments.get("path"))
+size = 0
+try:
+    size = Path(path).stat().st_size
+except OSError:
+    pass
+
+# sparseread_claude/token_tracker.py, _record
+full_tokens = estimate_file_tokens(file_size_bytes, file_extension)
+saved = max(0, full_tokens - sr_response_tokens)
+ratio = saved / full_tokens if full_tokens > 0 else 0.0
+
+# sparseread_claude/token_tracker.py, session_summary
+total_full = sum(r.full_file_tokens for r in records)
+total_saved = sum(r.tokens_saved for r in records)
+overall_ratio = total_saved / total_full if total_full > 0 else 0.0

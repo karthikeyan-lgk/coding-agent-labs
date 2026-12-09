@@ -1,0 +1,600 @@
+{
+ "csv_A1": {
+  "file": "csv",
+  "arm": "A",
+  "n": 1,
+  "secs": 17.4,
+  "tool_calls": 5,
+  "tokens": 111630,
+  "requests": 6,
+  "tool_bytes": 1184,
+  "by_type": {
+   "input_tokens": 12,
+   "output_tokens": 1708,
+   "cache_read_tokens": 101551,
+   "cache_creation_tokens": 8359
+  },
+  "tools": {
+   "Bash": 3,
+   "Write": 1
+  },
+  "cost_usd": 0.0606951,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_A2": {
+  "file": "csv",
+  "arm": "A",
+  "n": 2,
+  "secs": 13.5,
+  "tool_calls": 4,
+  "tokens": 92066,
+  "requests": 5,
+  "tool_bytes": 942,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 1440,
+   "cache_read_tokens": 82640,
+   "cache_creation_tokens": 7976
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.054588000000000005,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_A3": {
+  "file": "csv",
+  "arm": "A",
+  "n": 3,
+  "secs": 16.5,
+  "tool_calls": 4,
+  "tokens": 92336,
+  "requests": 5,
+  "tool_bytes": 944,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 1505,
+   "cache_read_tokens": 82767,
+   "cache_creation_tokens": 8054
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.0555627,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_B1": {
+  "file": "csv",
+  "arm": "B",
+  "n": 1,
+  "secs": 21.3,
+  "tool_calls": 7,
+  "tokens": 152086,
+  "requests": 8,
+  "tool_bytes": 1185,
+  "by_type": {
+   "input_tokens": 16,
+   "output_tokens": 2451,
+   "cache_read_tokens": 140542,
+   "cache_creation_tokens": 9077
+  },
+  "tools": {
+   "Bash": 4,
+   "Write": 1
+  },
+  "cost_usd": 0.0749042,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_B2": {
+  "file": "csv",
+  "arm": "B",
+  "n": 2,
+  "secs": 23.6,
+  "tool_calls": 8,
+  "tokens": 172715,
+  "requests": 9,
+  "tool_bytes": 1169,
+  "by_type": {
+   "input_tokens": 18,
+   "output_tokens": 2706,
+   "cache_read_tokens": 160418,
+   "cache_creation_tokens": 9573
+  },
+  "tools": {
+   "Bash": 5,
+   "Write": 1
+  },
+  "cost_usd": 0.0814298,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_B3": {
+  "file": "csv",
+  "arm": "B",
+  "n": 3,
+  "secs": 30.6,
+  "tool_calls": 10,
+  "tokens": 212643,
+  "requests": 11,
+  "tool_bytes": 1525,
+  "by_type": {
+   "input_tokens": 22,
+   "output_tokens": 3094,
+   "cache_read_tokens": 199566,
+   "cache_creation_tokens": 9961
+  },
+  "tools": {
+   "Bash": 6,
+   "Write": 1
+  },
+  "cost_usd": 0.09078460000000001,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_C1": {
+  "file": "csv",
+  "arm": "C",
+  "n": 1,
+  "secs": 29.6,
+  "tool_calls": 6,
+  "tokens": 117202,
+  "requests": 7,
+  "tool_bytes": 3931,
+  "by_type": {
+   "input_tokens": 14,
+   "output_tokens": 3571,
+   "cache_read_tokens": 99028,
+   "cache_creation_tokens": 14589
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 2,
+   "Agent": 1
+  },
+  "cost_usd": 0.0942888,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_C2": {
+  "file": "csv",
+  "arm": "C",
+  "n": 2,
+  "secs": 19.9,
+  "tool_calls": 3,
+  "tokens": 94107,
+  "requests": 6,
+  "tool_bytes": 1472,
+  "by_type": {
+   "input_tokens": 14,
+   "output_tokens": 2076,
+   "cache_read_tokens": 78808,
+   "cache_creation_tokens": 13209
+  },
+  "tools": {
+   "Agent": 1,
+   "Bash": 1
+  },
+  "cost_usd": 0.07370779999999999,
+  "score": 0.0,
+  "sro": null
+ },
+ "csv_C3": {
+  "file": "csv",
+  "arm": "C",
+  "n": 3,
+  "secs": 44.9,
+  "tool_calls": 12,
+  "tokens": 261174,
+  "requests": 14,
+  "tool_bytes": 2494,
+  "by_type": {
+   "input_tokens": 30,
+   "output_tokens": 5158,
+   "cache_read_tokens": 238682,
+   "cache_creation_tokens": 17304
+  },
+  "tools": {
+   "Agent": 1,
+   "Bash": 5,
+   "Grep": 1,
+   "Write": 1
+  },
+  "cost_usd": 0.1363452,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_D1": {
+  "file": "csv",
+  "arm": "D",
+  "n": 1,
+  "secs": 14.5,
+  "tool_calls": 4,
+  "tokens": 93040,
+  "requests": 5,
+  "tool_bytes": 1082,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 1489,
+   "cache_read_tokens": 83321,
+   "cache_creation_tokens": 8220
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.0561221,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_D2": {
+  "file": "csv",
+  "arm": "D",
+  "n": 2,
+  "secs": 14.3,
+  "tool_calls": 4,
+  "tokens": 93507,
+  "requests": 5,
+  "tool_bytes": 1468,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 1467,
+   "cache_read_tokens": 83646,
+   "cache_creation_tokens": 8384
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.0565906,
+  "score": 3.0,
+  "sro": null
+ },
+ "csv_D3": {
+  "file": "csv",
+  "arm": "D",
+  "n": 3,
+  "secs": 18.5,
+  "tool_calls": 4,
+  "tokens": 93514,
+  "requests": 5,
+  "tool_bytes": 1050,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 1724,
+   "cache_read_tokens": 83426,
+   "cache_creation_tokens": 8354
+  },
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.0590186,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_A1": {
+  "file": "pdf",
+  "arm": "A",
+  "n": 1,
+  "secs": 86.9,
+  "tool_calls": 15,
+  "tokens": 1712954,
+  "requests": 16,
+  "tool_bytes": 54103409,
+  "by_type": {
+   "input_tokens": 32,
+   "output_tokens": 6432,
+   "cache_read_tokens": 1475536,
+   "cache_creation_tokens": 230954
+  },
+  "tools": {
+   "Read": 11,
+   "Write": 1
+  },
+  "cost_usd": 1.1357536,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_A2": {
+  "file": "pdf",
+  "arm": "A",
+  "n": 2,
+  "secs": 113.6,
+  "tool_calls": 22,
+  "tokens": 2611313,
+  "requests": 22,
+  "tool_bytes": 62453056,
+  "by_type": {
+   "input_tokens": 44,
+   "output_tokens": 7105,
+   "cache_read_tokens": 2153300,
+   "cache_creation_tokens": 450864
+  },
+  "tools": {
+   "Read": 17,
+   "Grep": 1,
+   "Write": 1
+  },
+  "cost_usd": 2.0899240000000003,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_A3": {
+  "file": "pdf",
+  "arm": "A",
+  "n": 3,
+  "secs": 126.1,
+  "tool_calls": 23,
+  "tokens": 2616878,
+  "requests": 24,
+  "tool_bytes": 46707007,
+  "by_type": {
+   "input_tokens": 48,
+   "output_tokens": 8741,
+   "cache_read_tokens": 2402249,
+   "cache_creation_tokens": 205840
+  },
+  "tools": {
+   "Read": 18,
+   "Grep": 1,
+   "Write": 1
+  },
+  "cost_usd": 1.1510909,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_B1": {
+  "file": "pdf",
+  "arm": "B",
+  "n": 1,
+  "secs": 8.6,
+  "tool_calls": 4,
+  "tokens": 88367,
+  "requests": 5,
+  "tool_bytes": 59,
+  "by_type": {
+   "input_tokens": 10,
+   "output_tokens": 697,
+   "cache_read_tokens": 80875,
+   "cache_creation_tokens": 6785
+  },
+  "tools": {
+   "Grep": 1
+  },
+  "cost_usd": 0.042217500000000005,
+  "score": 0.0,
+  "sro": null
+ },
+ "pdf_B2": {
+  "file": "pdf",
+  "arm": "B",
+  "n": 2,
+  "secs": 40.5,
+  "tool_calls": 18,
+  "tokens": 384994,
+  "requests": 16,
+  "tool_bytes": 729752,
+  "by_type": {
+   "input_tokens": 32,
+   "output_tokens": 4158,
+   "cache_read_tokens": 355554,
+   "cache_creation_tokens": 25250
+  },
+  "tools": {
+   "Grep": 1,
+   "Read": 1,
+   "Bash": 7,
+   "Write": 2,
+   "Edit": 2
+  },
+  "cost_usd": 0.17819939999999998,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_B3": {
+  "file": "pdf",
+  "arm": "B",
+  "n": 3,
+  "secs": 151.0,
+  "tool_calls": 32,
+  "tokens": 2473622,
+  "requests": 28,
+  "tool_bytes": 46634121,
+  "by_type": {
+   "input_tokens": 56,
+   "output_tokens": 12374,
+   "cache_read_tokens": 2249917,
+   "cache_creation_tokens": 211275
+  },
+  "tools": {
+   "Grep": 1,
+   "Read": 26,
+   "Write": 1
+  },
+  "cost_usd": 1.1939437000000002,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_C1": {
+  "file": "pdf",
+  "arm": "C",
+  "n": 1,
+  "secs": 186.2,
+  "tool_calls": 30,
+  "tokens": 3387878,
+  "requests": 26,
+  "tool_bytes": 71694292,
+  "by_type": {
+   "input_tokens": 52,
+   "output_tokens": 14734,
+   "cache_read_tokens": 2660371,
+   "cache_creation_tokens": 712721
+  },
+  "tools": {
+   "Read": 24,
+   "Agent": 1,
+   "Write": 1
+  },
+  "cost_usd": 2.214431099999999,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_C2": {
+  "file": "pdf",
+  "arm": "C",
+  "n": 2,
+  "secs": 266.8,
+  "tool_calls": 22,
+  "tokens": 3435104,
+  "requests": 24,
+  "tool_bytes": 81743704,
+  "by_type": {
+   "input_tokens": 50,
+   "output_tokens": 19770,
+   "cache_read_tokens": 2495404,
+   "cache_creation_tokens": 919880
+  },
+  "tools": {
+   "Agent": 1,
+   "Read": 19,
+   "Write": 1
+  },
+  "cost_usd": 2.7607638999999997,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_C3": {
+  "file": "pdf",
+  "arm": "C",
+  "n": 3,
+  "secs": 187.0,
+  "tool_calls": 19,
+  "tokens": 2563123,
+  "requests": 21,
+  "tool_bytes": 66195152,
+  "by_type": {
+   "input_tokens": 44,
+   "output_tokens": 13755,
+   "cache_read_tokens": 2058756,
+   "cache_creation_tokens": 490568
+  },
+  "tools": {
+   "Agent": 1,
+   "Read": 15,
+   "Glob": 1,
+   "Write": 1
+  },
+  "cost_usd": 1.5832011000000004,
+  "score": 3.0,
+  "sro": null
+ },
+ "pdf_D1": {
+  "file": "pdf",
+  "arm": "D",
+  "n": 1,
+  "secs": 42.2,
+  "tool_calls": 16,
+  "tokens": 484714,
+  "requests": 16,
+  "tool_bytes": 3569540,
+  "by_type": {
+   "input_tokens": 34,
+   "output_tokens": 3653,
+   "cache_read_tokens": 447391,
+   "cache_creation_tokens": 33636
+  },
+  "tools": {
+   "Read": 5,
+   "ToolSearch": 1,
+   "mcp_tool": 6,
+   "Write": 1
+  },
+  "cost_usd": 0.21588110000000002,
+  "score": 3.0,
+  "sro": {
+   "ops": 6,
+   "full_tokens": 190347,
+   "sr_tokens": 5107,
+   "saved": 188706,
+   "ratio": 0.9914,
+   "count_mode": [
+    "heuristic"
+   ]
+  }
+ },
+ "pdf_D2": {
+  "file": "pdf",
+  "arm": "D",
+  "n": 2,
+  "secs": 47.4,
+  "tool_calls": 20,
+  "tokens": 510030,
+  "requests": 18,
+  "tool_bytes": 3650513,
+  "by_type": {
+   "input_tokens": 38,
+   "output_tokens": 4401,
+   "cache_read_tokens": 472684,
+   "cache_creation_tokens": 32907
+  },
+  "tools": {
+   "Read": 6,
+   "ToolSearch": 1,
+   "mcp_tool": 7,
+   "Grep": 2,
+   "Write": 1
+  },
+  "cost_usd": 0.2229824,
+  "score": 3.0,
+  "sro": {
+   "ops": 4,
+   "full_tokens": 190345,
+   "sr_tokens": 3103,
+   "saved": 188706,
+   "ratio": 0.9914,
+   "count_mode": [
+    "heuristic"
+   ]
+  }
+ },
+ "pdf_D3": {
+  "file": "pdf",
+  "arm": "D",
+  "n": 3,
+  "secs": 37.3,
+  "tool_calls": 13,
+  "tokens": 389176,
+  "requests": 12,
+  "tool_bytes": 4881235,
+  "by_type": {
+   "input_tokens": 24,
+   "output_tokens": 3091,
+   "cache_read_tokens": 351223,
+   "cache_creation_tokens": 34838
+  },
+  "tools": {
+   "Read": 5,
+   "ToolSearch": 1,
+   "mcp_tool": 3,
+   "Write": 1
+  },
+  "cost_usd": 0.2054323,
+  "score": 3.0,
+  "sro": {
+   "ops": 3,
+   "full_tokens": 190344,
+   "sr_tokens": 2673,
+   "saved": 188706,
+   "ratio": 0.9914,
+   "count_mode": [
+    "heuristic"
+   ]
+  }
+ }
+}

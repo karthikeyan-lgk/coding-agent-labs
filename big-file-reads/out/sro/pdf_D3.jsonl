@@ -1,0 +1,3 @@
+{"ts":1796794394.299,"op":"preview","path":"~/.cache/big_file_reads/runs/pdf_D3/report.pdf","file_bytes":543835,"ext":".pdf","full_tokens":190342,"sr_chars":4909,"sr_tokens":1636,"saved":188706,"ratio":0.9914,"mode":"","artifact":"","count_mode":"heuristic"}
+{"ts":1796794396.801,"op":"read","path":"sro_8ce33a24cf23","file_bytes":0,"ext":"","full_tokens":1,"sr_chars":1481,"sr_tokens":493,"saved":0,"ratio":0.0,"mode":"collect","artifact":"","count_mode":"heuristic"}
+{"ts":1796794400.936,"op":"read","path":"sro_8ce33a24cf23","file_bytes":0,"ext":"","full_tokens":1,"sr_chars":1633,"sr_tokens":544,"saved":0,"ratio":0.0,"mode":"collect","artifact":"","count_mode":"heuristic"}

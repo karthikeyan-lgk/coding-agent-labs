@@ -1,0 +1,8 @@
+preview  mode=-        file_bytes= 543835  full_tokens= 190342  sr_tokens= 1636  saved= 188706  ratio=0.9914
+read     mode=collect  file_bytes=      0  full_tokens=      1  sr_tokens=  487  saved=      0  ratio=0.0
+read     mode=collect  file_bytes=      0  full_tokens=      1  sr_tokens=  532  saved=      0  ratio=0.0
+read     mode=verify   file_bytes=      0  full_tokens=      1  sr_tokens=  536  saved=      0  ratio=0.0
+read     mode=focus    file_bytes=      0  full_tokens=      1  sr_tokens=  226  saved=      0  ratio=0.0
+read     mode=focus    file_bytes=      0  full_tokens=      1  sr_tokens= 1690  saved=      0  ratio=0.0
+
+session: saved 188,706 / full 190,347 = 99.1%

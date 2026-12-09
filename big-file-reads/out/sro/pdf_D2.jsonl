@@ -1,0 +1,4 @@
+{"ts":1796749666.527,"op":"preview","path":"~/.cache/big_file_reads/runs/pdf_D2/report.pdf","file_bytes":543835,"ext":".pdf","full_tokens":190342,"sr_chars":4909,"sr_tokens":1636,"saved":188706,"ratio":0.9914,"mode":"","artifact":"","count_mode":"heuristic"}
+{"ts":1796749668.71,"op":"read","path":"sro_86c87f551776","file_bytes":0,"ext":"","full_tokens":1,"sr_chars":1431,"sr_tokens":477,"saved":0,"ratio":0.0,"mode":"collect","artifact":"","count_mode":"heuristic"}
+{"ts":1796749671.797,"op":"read","path":"sro_86c87f551776","file_bytes":0,"ext":"","full_tokens":1,"sr_chars":1596,"sr_tokens":532,"saved":0,"ratio":0.0,"mode":"collect","artifact":"","count_mode":"heuristic"}
+{"ts":1796749685.669,"op":"read","path":"sro_86c87f551776","file_bytes":0,"ext":"","full_tokens":1,"sr_chars":1375,"sr_tokens":458,"saved":0,"ratio":0.0,"mode":"verify","artifact":"","count_mode":"heuristic"}

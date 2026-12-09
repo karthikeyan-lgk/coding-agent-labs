@@ -1,0 +1,41 @@
+Recorded runs, 2026-12-08/09 (fictional company, generated files, seed 20261208). Claude Code 2.1.339 (runs 1-2) and 2.1.340
+(all run-3s and both C2s: it auto-updated overnight; csv B3 and C3 and pdf A3 are the highest in their cells; say the version changed on screen), model sonnet,
+headless (-p), Claude subscription login. One fresh session per run; the prompt is the only difference between arms A-C.
+Tokens: the sum of input + output + cache read + cache creation over every claude_code.api_request event of the run
+(OTel, lab Collector), equal to Claude Code's own result totals for all 24 runs. Tool output: tool_result_size_bytes.
+Grades: grade.py, blind to the arm (rules in its docstring); both zeros read by hand.
+
+Files: report.pdf 275 pages, 543,835 bytes (answers on pages 14, 134, and 3 + 270; a March packaging recall on page
+152 is the decoy). sales.csv 520,000 rows, 35,580,591 bytes. Keys in answer_key.json, never in the run folder.
+Tools in every arm: Read, Grep, Glob, Write, Edit, the subagent tool and a fixed list of read-only shell commands.
+pdftotext, pdfinfo and mkdir are NOT allowed; the system python3 has no PDF library or pandas.
+
+run      tokens     tool output  calls  time    score
+pdf A1   1,712,954  51.6 MB      15      86.9 s  3/3   just ask
+pdf A2   2,611,313  59.6 MB      22     113.6 s  3/3
+pdf A3   2,616,878  44.5 MB      23     126.1 s  3/3
+pdf B1      88,367   0.1 KB       4       8.6 s  0/3   search first: grep found nothing in the compressed PDF, pdftotext
+                                                      refused; it stopped and asked rather than read pages
+pdf B2     384,994   0.7 MB      18      40.5 s  3/3   wrote its own PDF text extractor in python3 (zlib + ASCII85)
+pdf B3   2,473,622  44.5 MB      32     151.0 s  3/3   gave up searching and read pages
+pdf C1   3,387,878  68.4 MB      30     186.2 s  3/3   subagent
+pdf C2   3,435,104  78.0 MB      22     266.8 s  3/3   (first attempt cut off by the usage limit; this is the re-run)
+pdf C3   2,563,123  63.1 MB      19     187.0 s  3/3
+pdf D1     484,714   3.4 MB      16      42.2 s  3/3   SparseRead: preview, collect/verify/focus, then Read of the found pages
+pdf D2     510,030   3.5 MB      20      47.4 s  3/3
+pdf D3     389,176   4.7 MB      13      37.3 s  3/3
+csv A1-A3   92-112K   ~1 KB      4-5    14-17 s  3/3 each   one python3 script that counted
+csv B1-B3  152-213K   ~1 KB     7-10    21-31 s  3/3 each
+csv C1-C3   94-261K   1-4 KB    3-12    20-45 s  3, 0, 3   C2: the subagent's mkdir was refused; it stopped and asked
+csv D1-D3   93-94K    ~1 KB      4      14-19 s  3/3 each   0 sro_* calls; same as A
+
+- PDF, just ask vs SparseRead: 1.71-2.62M vs 0.39-0.51M tokens (means 2.31M vs 0.46M, 80% fewer; 70-85% across pairs),
+  87-126 s vs 37-47 s. Same 3/3 in all six.
+- SparseRead's own report (its token log, what sro_usage sums) said 99.1% saved in all three D runs. Its preview logs
+  the whole PDF as 190,342 tokens (bytes x 1.4 / 4) and 1,636 returned. Its reads target an artifact id, not a path,
+  so they log a 0-byte file: baseline 1 token, saved 0, and their own cost never reduces the "saved" total. The Read
+  calls the agent made afterwards are not in its log at all. (On 12-03, reads by path counted the file twice: 66%.)
+- Most tokens are cache reads (82% of pdf A2, 92% of pdf D1): each page image read stays in context and is re-sent
+  with every later turn.
+- CSV: every arm counted with a script; how you asked moved tokens by at most about 2.8x and SparseRead did nothing.
+- n = 3 per cell: ranges, not rankings. Both 0/3 runs are the lab's locked-down command list, not wrong answers.

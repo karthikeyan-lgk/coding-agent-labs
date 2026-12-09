@@ -1,0 +1,26 @@
+csv_A1 secs 17.4 turns 6 calls 5 tools ['Bash', 'Write'] tokens 111630 cost 0.0606951 answers True
+pdf_D1 secs 42.2 turns 17 calls 16 tools ['Bash', 'Read', 'ToolSearch', 'Write', 'mcp__sparseread__sro_preview', 'mcp__sparseread__sro_read'] tokens 484714 cost 0.21588110000000002 answers True
+csv_D1 secs 14.5 turns 5 calls 4 tools ['Bash', 'Write'] tokens 93040 cost 0.0561221 answers True
+pdf_B1 secs 8.6 turns 5 calls 4 tools ['Bash', 'Grep'] tokens 88367 cost 0.042217500000000005 answers False
+csv_B1 secs 21.3 turns 8 calls 7 tools ['Bash', 'Write'] tokens 152086 cost 0.0749042 answers True
+pdf_C1 secs 186.2 turns 7 calls 30 tools ['Agent', 'Bash', 'Read', 'Write'] tokens 3387878 cost 2.214431099999999 answers True
+csv_C1 secs 29.6 turns 3 calls 6 tools ['Agent', 'Bash', 'Write'] tokens 117202 cost 0.0942888 answers True
+pdf_A2 secs 113.6 turns 23 calls 22 tools ['Bash', 'Grep', 'Read', 'Write'] tokens 2611313 cost 2.0899240000000003 answers True
+csv_A2 secs 13.5 turns 5 calls 4 tools ['Bash', 'Write'] tokens 92066 cost 0.054588000000000005 answers True
+pdf_D2 secs 47.4 turns 21 calls 20 tools ['Bash', 'Grep', 'Read', 'ToolSearch', 'Write', 'mcp__sparseread__sro_preview', 'mcp__sparseread__sro_raw', 'mcp__sparseread__sro_read'] tokens 510030 cost 0.2229824 answers True
+csv_D2 secs 14.3 turns 5 calls 4 tools ['Bash', 'Write'] tokens 93507 cost 0.0565906 answers True
+pdf_B2 secs 40.5 turns 19 calls 18 tools ['Bash', 'Edit', 'Grep', 'Read', 'Write'] tokens 384994 cost 0.17819939999999998 answers True
+csv_B2 secs 23.6 turns 9 calls 8 tools ['Bash', 'Write'] tokens 172715 cost 0.0814298 answers True
+pdf_C2 secs 219.2 turns 1 calls 19 tools ['Agent', 'Bash', 'Read'] tokens 3001574 cost 2.8623603 answers False
+STOP: the run failed (often the usage limit)
+pdf_C2 secs 266.8 turns 2 calls 22 tools ['Agent', 'Bash', 'Read', 'Write'] tokens 3435104 cost 2.7607638999999997 answers True
+csv_C2 secs 19.9 turns 1 calls 3 tools ['Agent', 'Bash'] tokens 94107 cost 0.07370779999999999 answers False
+pdf_A3 secs 126.1 turns 24 calls 23 tools ['Bash', 'Grep', 'Read', 'Write'] tokens 2616878 cost 1.1510909 answers True
+csv_A3 secs 16.5 turns 5 calls 4 tools ['Bash', 'Write'] tokens 92336 cost 0.0555627 answers True
+pdf_D3 secs 37.3 turns 14 calls 13 tools ['Bash', 'Read', 'ToolSearch', 'Write', 'mcp__sparseread__sro_preview', 'mcp__sparseread__sro_read'] tokens 389176 cost 0.2054323 answers True
+csv_D3 secs 18.5 turns 5 calls 4 tools ['Bash', 'Write'] tokens 93514 cost 0.0590186 answers True
+pdf_B3 secs 151.0 turns 33 calls 32 tools ['Bash', 'Grep', 'Read', 'Write'] tokens 2473622 cost 1.1939437000000002 answers True
+csv_B3 secs 30.6 turns 11 calls 10 tools ['Bash', 'Write'] tokens 212643 cost 0.09078460000000001 answers True
+pdf_C3 secs 187.0 turns 2 calls 19 tools ['Agent', 'Bash', 'Glob', 'Read', 'Write'] tokens 2563123 cost 1.5832011000000004 answers True
+csv_C3 secs 44.9 turns 9 calls 12 tools ['Agent', 'Bash', 'Grep', 'Write'] tokens 261174 cost 0.1363452 answers True
+done

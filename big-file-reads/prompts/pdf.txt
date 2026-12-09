@@ -1,0 +1,5 @@
+Using report.pdf in this folder, answer these three questions. Write the three answers to answers.md, one per line, and say where in the file each one came from (the page).
+
+1. What was the Northgate depot's on-time delivery rate in Q3 2026?
+2. Which supplier caused the August cold-chain recall, and how many pallets were destroyed?
+3. By what percentage did the fleet-wide fuel cost per kilometre change from 2025 to 2026?

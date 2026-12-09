@@ -1,0 +1,3 @@
+1. Northgate depot on-time delivery rate in Q3 2026: 93.1% (target 95.0%; Q3 2025 was 91.5%). Source: report.pdf, page 14 (Northgate, quarter 3 summary table).
+2. The August cold-chain recall was caused by supplier Tannick Cold Systems (a faulty refrigeration controller that drifted warm on three reefer trailers at Kestrel Point); 1,184 pallets were destroyed. Source: report.pdf, page 134 (Kestrel Point: incidents and notes).
+3. Fleet-wide fuel cost per km rose by about 5.9% from 2025 to 2026 (£0.389 to £0.412; (0.412 - 0.389) / 0.389 = 5.91%). Sources: report.pdf, page 3 (2026 figure of £0.412, section 1 National fleet) and page 270 (2025 figure of £0.389, Appendix A, stated to be on the same basis).

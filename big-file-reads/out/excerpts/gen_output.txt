@@ -1,0 +1,4 @@
+$ uv run -q --no-project --with reportlab gen_files.py
+report.pdf: 275 pages, 543,835 bytes
+sales.csv: 520,000 rows, 35,580,591 bytes
+lookup order: ORD-10012314
