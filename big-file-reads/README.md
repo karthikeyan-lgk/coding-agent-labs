@@ -34,5 +34,5 @@ The run spends your Claude usage: the 12 PDF sessions used 0.09M to 3.4M tokens 
 - `run_arm.py`, `batch.sh`: one session / every session. `prompts/`: the exact prompts.
 - `grade.py`: blind grading against the key. `analyze.py`: tokens from the OTel file, joined with grades and SparseRead's log.
 - `recorded_runs.txt`: the recorded results. `out/`: answers, grades, run records, SparseRead logs and
-  `telemetry.json`, the raw OTel export (identity fields deleted by the Collector, local paths replaced with `~`).
+  `telemetry.json`, the raw OTel export (identity fields deleted by the Collector, local paths replaced with `~`; the home folder in Claude Code project folder names reads `-home-user-`).
   The transcripts are not committed: 424 MB of page images.
