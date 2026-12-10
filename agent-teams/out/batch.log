@@ -1,0 +1,11 @@
+t2solo1 done secs 21.0 | hidden: 11 passed in 0.01s | transcripts: 1
+t2team1 done secs 161.1 | hidden: 11 passed in 0.01s | transcripts: 4
+t1solo2 done secs 21.0 | hidden: 31 passed in 0.03s | transcripts: 1
+t1team2 done secs 31.0 | hidden: 31 passed in 0.05s | transcripts: 4
+t2solo2 done secs 21.0 | hidden: 11 passed in 0.02s | transcripts: 1
+t2team2 done secs 41.0 | hidden: 11 passed in 0.02s | transcripts: 4
+t1solo3 done secs 21.0 | hidden: 31 passed in 0.05s | transcripts: 1
+t1team3 done secs 31.0 | hidden: 31 passed in 0.05s | transcripts: 4
+t2solo3 done secs 21.0 | hidden: 11 passed in 0.02s | transcripts: 1
+t2team3 done secs 51.1 | hidden: 11 passed in 0.02s | transcripts: 4
+done

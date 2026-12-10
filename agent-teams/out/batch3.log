@@ -1,0 +1,7 @@
+t3solo1 done secs 81.1 | hidden: 1 failed, 68 passed in 0.18s | transcripts: 1
+t3team1 done secs 71.1 | hidden: 69 passed in 0.19s | transcripts: 4
+t3solo2 done secs 81.1 | hidden: 69 passed in 0.18s | transcripts: 1
+t3team2 done secs 61.1 | hidden: 69 passed in 0.17s | transcripts: 4
+t3solo3 done secs 81.1 | hidden: 69 passed in 0.37s | transcripts: 1
+t3team3 done secs 71.1 | hidden: 1 failed, 68 passed in 0.25s | transcripts: 4
+done

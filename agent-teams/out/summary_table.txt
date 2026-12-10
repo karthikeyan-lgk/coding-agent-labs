@@ -1,0 +1,19 @@
+run        status hidden                  wall s agents     tokens  per agent / shared files
+t1solo1    done   31 passed in 0.03s        22.5      1    114,900  lead=114k
+t1team1    done   31 passed in 0.03s        29.8      4    662,887  csv-dev=135k dates-dev=110k pricing-dev=110k lead=306k
+t2solo1    done   11 passed in 0.01s        14.5      1    114,742  lead=114k
+t2team1    done   11 passed in 0.01s       165.1      4    751,216  invoice-dev=150k money-dev=128k orders-dev=103k lead=368k
+t1solo2    done   31 passed in 0.03s        21.1      1    115,017  lead=115k
+t1team2    done   31 passed in 0.05s        27.7      4    485,004  dates-dev=86k pricing-dev=86k stock-dev=87k lead=224k
+t2solo2    done   11 passed in 0.02s        16.8      1    114,384  lead=114k
+t2team2    done   11 passed in 0.02s        34.4      4    764,585  invoice-dev=85k money-dev=105k orders-dev=109k lead=462k
+t1solo3    done   31 passed in 0.05s        22.3      1    114,997  lead=114k
+t1team3    done   31 passed in 0.05s        29.7      4    635,039  dates=86k pricing=86k stockcsv=86k lead=374k
+t2solo3    done   11 passed in 0.02s        14.0      1    114,635  lead=114k
+t2team3    done   11 passed in 0.02s        53.2      4    938,369  invoice-dev=105k money-dev=110k orders-dev=108k lead=614k
+t3solo1    done   1 failed, 68 passed in    75.0      1    154,811  lead=154k
+t3team1    done   69 passed in 0.19s        71.2      4    871,065  mate1=165k mate2=121k mate3=122k lead=461k
+t3solo2    done   69 passed in 0.18s        75.7      1    191,725  lead=191k
+t3team2    done   69 passed in 0.17s        59.8      4    648,910  mate1=136k mate2=96k mate3=94k lead=321k
+t3solo3    done   69 passed in 0.37s        78.0      1    156,445  lead=156k
+t3team3    done   1 failed, 68 passed in    72.0      4  1,073,855  mate1=220k mate2=117k mate3=119k lead=616k

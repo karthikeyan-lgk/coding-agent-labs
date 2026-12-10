@@ -1,0 +1,413 @@
+{
+ "uid": "agent-teams",
+ "title": "Claude Code agent teams",
+ "timezone": "utc",
+ "schemaVersion": 41,
+ "editable": true,
+ "time": {
+  "from": "2026-12-09T10:30:00Z",
+  "to": "2026-12-09T17:00:00Z"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "task",
+    "type": "custom",
+    "query": "1,2,3",
+    "current": {
+     "text": "3",
+     "value": "3"
+    },
+    "includeAll": false,
+    "multi": false,
+    "options": [
+     {
+      "text": "1",
+      "value": "1",
+      "selected": false
+     },
+     {
+      "text": "2",
+      "value": "2",
+      "selected": false
+     },
+     {
+      "text": "3",
+      "value": "3",
+      "selected": true
+     }
+    ]
+   },
+   {
+    "name": "arm",
+    "type": "custom",
+    "query": "solo,team,.*",
+    "current": {
+     "text": ".*",
+     "value": ".*"
+    },
+    "options": []
+   },
+   {
+    "name": "run",
+    "type": "custom",
+    "query": "1,2,3,.*",
+    "current": {
+     "text": ".*",
+     "value": ".*"
+    },
+    "options": []
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "barchart",
+   "title": "Tokens per run: lead (main) and teammates (subagent) \u00b7 claude_code.token.usage, side requests left out",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "label_join(sum by (lab_arm,lab_run,query_source) (last_over_time(claude_code_token_usage_tokens_total{source=\"replay\",lab_task=~\"$task\",lab_arm=~\"$arm\",lab_run=~\"$run\",query_source!=\"auxiliary\"}[1d])),\"run\",\"\",\"lab_arm\",\"lab_run\")",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "merge"
+    },
+    {
+     "id": "groupingToMatrix",
+     "options": {
+      "columnField": "query_source",
+      "rowField": "run",
+      "valueField": "Value"
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "run\\query_source": "run"
+      },
+      "indexByName": {
+       "run\\query_source": 0,
+       "main": 1,
+       "subagent": 2,
+       "auxiliary": 3
+      }
+     }
+    }
+   ],
+   "options": {
+    "stacking": "normal",
+    "showValue": "never",
+    "xField": "run\\query_source",
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "barWidth": 0.6,
+    "xTickLabelRotation": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "main"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#58a6ff"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "subagent"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f0b429"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "auxiliary"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7d8590"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "type": "barchart",
+   "title": "Estimated cost per run, by query_source (claude_code.cost.usage)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "label_join(sum by (lab_arm,lab_run,query_source) (last_over_time(claude_code_cost_usage_USD_total{source=\"replay\",lab_task=~\"$task\",lab_arm=~\"$arm\",lab_run=~\"$run\"}[1d])),\"run\",\"\",\"lab_arm\",\"lab_run\")",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "merge"
+    },
+    {
+     "id": "groupingToMatrix",
+     "options": {
+      "columnField": "query_source",
+      "rowField": "run",
+      "valueField": "Value"
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "run\\query_source": "run"
+      },
+      "indexByName": {
+       "run\\query_source": 0,
+       "main": 1,
+       "subagent": 2,
+       "auxiliary": 3
+      }
+     }
+    }
+   ],
+   "options": {
+    "stacking": "normal",
+    "showValue": "never",
+    "xField": "run\\query_source",
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "barWidth": 0.6,
+    "xTickLabelRotation": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "decimals": 2,
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "main"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#58a6ff"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "subagent"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f0b429"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "auxiliary"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7d8590"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Running token total, by query_source",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 11,
+    "w": 24,
+    "h": 10
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "sum by (query_source) (claude_code_token_usage_tokens_total{source=\"replay\",lab_task=~\"$task\",lab_arm=~\"$arm\",lab_run=~\"$run\"})",
+     "legendFormat": "{{query_source}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "lineWidth": 4,
+      "fillOpacity": 10,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "showPoints": "always",
+      "pointSize": 8,
+      "spanNulls": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "main"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#58a6ff"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "subagent"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f0b429"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "auxiliary"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7d8590"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+# Ports are offset (34317 gRPC, 34318 HTTP, 39090, 33000) so this lab can run next to the others.
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ["--config=/cfg.yaml"]
+    volumes: ["./collector.yaml:/cfg.yaml:ro", "./out:/out"]
+    ports: ["127.0.0.1:34317:4317", "127.0.0.1:34318:4318"]
+    mem_limit: 300m
+  prometheus:
+    image: prom/prometheus:v3.15.0
+    volumes: ["./prometheus.yaml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:39090:9090"]
+    depends_on: [collector]
+    mem_limit: 350m
+  grafana:
+    image: grafana/grafana:13.2.4
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes: ["./grafana/provisioning:/etc/grafana/provisioning:ro", "./grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["127.0.0.1:33000:3000"]
+    depends_on: [prometheus]
+    mem_limit: 300m

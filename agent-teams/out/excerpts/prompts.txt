@@ -1,0 +1,15 @@
+Both arms:
+  Read TASK.md in this folder and do it. Run the tests with `python3 -m pytest -q`.
+  Don't commit; leave your changes in the working tree.
+
+One session adds:
+  Work on your own in this session: don't start subagents or an agent team.
+
+Team adds:
+  Do it with an agent team: create a team of 3 teammates, use Sonnet for each teammate,
+  and split the work between them as you see fit. Wait for your teammates to finish,
+  then ask them to shut down and clean up the team.
+
+Both end with:
+  When everything is finished, create an empty file named LAB_DONE in this folder
+  as your very last action.

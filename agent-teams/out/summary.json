@@ -1,0 +1,758 @@
+[
+ {
+  "run": "t1solo1",
+  "task": "1",
+  "arm": "solo",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.03s",
+  "wall_secs": 22.5,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 114900,
+  "per_agent": {
+   "lead": {
+    "total": 114900,
+    "input_tokens": 10,
+    "output_tokens": 2920,
+    "cache_read_input_tokens": 87414,
+    "cache_creation_input_tokens": 24556,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t1team1",
+  "task": "1",
+  "arm": "team",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.03s",
+  "wall_secs": 29.8,
+  "harness_secs": 31.0,
+  "agents": 4,
+  "total_tokens": 662887,
+  "per_agent": {
+   "csv-dev": {
+    "total": 135770,
+    "input_tokens": 14,
+    "output_tokens": 2034,
+    "cache_read_input_tokens": 109714,
+    "cache_creation_input_tokens": 24008,
+    "api_responses": 6,
+    "tool_calls": 5,
+    "edits": {}
+   },
+   "dates-dev": {
+    "total": 110468,
+    "input_tokens": 12,
+    "output_tokens": 1600,
+    "cache_read_input_tokens": 85519,
+    "cache_creation_input_tokens": 23337,
+    "api_responses": 5,
+    "tool_calls": 5,
+    "edits": {}
+   },
+   "pricing-dev": {
+    "total": 110255,
+    "input_tokens": 12,
+    "output_tokens": 1723,
+    "cache_read_input_tokens": 85166,
+    "cache_creation_input_tokens": 23354,
+    "api_responses": 5,
+    "tool_calls": 5,
+    "edits": {
+     "depot/pricing.py": 1
+    }
+   },
+   "lead": {
+    "total": 306394,
+    "input_tokens": 25,
+    "output_tokens": 2375,
+    "cache_read_input_tokens": 269373,
+    "cache_creation_input_tokens": 34621,
+    "api_responses": 10,
+    "tool_calls": 12,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2solo1",
+  "task": "2",
+  "arm": "solo",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.01s",
+  "wall_secs": 14.5,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 114742,
+  "per_agent": {
+   "lead": {
+    "total": 114742,
+    "input_tokens": 10,
+    "output_tokens": 2042,
+    "cache_read_input_tokens": 100363,
+    "cache_creation_input_tokens": 12327,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2team1",
+  "task": "2",
+  "arm": "team",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.01s",
+  "wall_secs": 165.1,
+  "harness_secs": 161.1,
+  "agents": 4,
+  "total_tokens": 751216,
+  "per_agent": {
+   "invoice-dev": {
+    "total": 150363,
+    "input_tokens": 16,
+    "output_tokens": 1684,
+    "cache_read_input_tokens": 125672,
+    "cache_creation_input_tokens": 22991,
+    "api_responses": 7,
+    "tool_calls": 7,
+    "edits": {
+     "depot/invoice.py": 1
+    }
+   },
+   "money-dev": {
+    "total": 128994,
+    "input_tokens": 14,
+    "output_tokens": 1985,
+    "cache_read_input_tokens": 104259,
+    "cache_creation_input_tokens": 22736,
+    "api_responses": 6,
+    "tool_calls": 7,
+    "edits": {
+     "depot/config.py": 2,
+     "depot/money.py": 1
+    }
+   },
+   "orders-dev": {
+    "total": 103837,
+    "input_tokens": 12,
+    "output_tokens": 1234,
+    "cache_read_input_tokens": 80859,
+    "cache_creation_input_tokens": 21732,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {
+     "depot/orders.py": 2
+    }
+   },
+   "lead": {
+    "total": 368022,
+    "input_tokens": 27,
+    "output_tokens": 3373,
+    "cache_read_input_tokens": 340518,
+    "cache_creation_input_tokens": 24104,
+    "api_responses": 12,
+    "tool_calls": 14,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t1solo2",
+  "task": "1",
+  "arm": "solo",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.03s",
+  "wall_secs": 21.1,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 115017,
+  "per_agent": {
+   "lead": {
+    "total": 115017,
+    "input_tokens": 10,
+    "output_tokens": 3041,
+    "cache_read_input_tokens": 99794,
+    "cache_creation_input_tokens": 12172,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t1team2",
+  "task": "1",
+  "arm": "team",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.05s",
+  "wall_secs": 27.7,
+  "harness_secs": 31.0,
+  "agents": 4,
+  "total_tokens": 485004,
+  "per_agent": {
+   "dates-dev": {
+    "total": 86497,
+    "input_tokens": 10,
+    "output_tokens": 1451,
+    "cache_read_input_tokens": 62044,
+    "cache_creation_input_tokens": 22992,
+    "api_responses": 4,
+    "tool_calls": 3,
+    "edits": {}
+   },
+   "pricing-dev": {
+    "total": 86745,
+    "input_tokens": 10,
+    "output_tokens": 1676,
+    "cache_read_input_tokens": 61968,
+    "cache_creation_input_tokens": 23091,
+    "api_responses": 4,
+    "tool_calls": 4,
+    "edits": {}
+   },
+   "stock-dev": {
+    "total": 87148,
+    "input_tokens": 10,
+    "output_tokens": 1582,
+    "cache_read_input_tokens": 62313,
+    "cache_creation_input_tokens": 23243,
+    "api_responses": 4,
+    "tool_calls": 3,
+    "edits": {}
+   },
+   "lead": {
+    "total": 224614,
+    "input_tokens": 21,
+    "output_tokens": 2117,
+    "cache_read_input_tokens": 191281,
+    "cache_creation_input_tokens": 31195,
+    "api_responses": 8,
+    "tool_calls": 11,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2solo2",
+  "task": "2",
+  "arm": "solo",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.02s",
+  "wall_secs": 16.8,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 114384,
+  "per_agent": {
+   "lead": {
+    "total": 114384,
+    "input_tokens": 10,
+    "output_tokens": 2058,
+    "cache_read_input_tokens": 87664,
+    "cache_creation_input_tokens": 24652,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2team2",
+  "task": "2",
+  "arm": "team",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.02s",
+  "wall_secs": 34.4,
+  "harness_secs": 41.0,
+  "agents": 4,
+  "total_tokens": 764585,
+  "per_agent": {
+   "invoice-dev": {
+    "total": 85933,
+    "input_tokens": 10,
+    "output_tokens": 1256,
+    "cache_read_input_tokens": 61593,
+    "cache_creation_input_tokens": 23074,
+    "api_responses": 4,
+    "tool_calls": 5,
+    "edits": {
+     "depot/invoice.py": 1
+    }
+   },
+   "money-dev": {
+    "total": 105832,
+    "input_tokens": 12,
+    "output_tokens": 1626,
+    "cache_read_input_tokens": 81810,
+    "cache_creation_input_tokens": 22384,
+    "api_responses": 5,
+    "tool_calls": 6,
+    "edits": {
+     "depot/config.py": 1,
+     "depot/money.py": 1
+    }
+   },
+   "orders-dev": {
+    "total": 109860,
+    "input_tokens": 12,
+    "output_tokens": 1279,
+    "cache_read_input_tokens": 85048,
+    "cache_creation_input_tokens": 23521,
+    "api_responses": 5,
+    "tool_calls": 5,
+    "edits": {}
+   },
+   "lead": {
+    "total": 462960,
+    "input_tokens": 32,
+    "output_tokens": 3253,
+    "cache_read_input_tokens": 437697,
+    "cache_creation_input_tokens": 21978,
+    "api_responses": 15,
+    "tool_calls": 17,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t1solo3",
+  "task": "1",
+  "arm": "solo",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.05s",
+  "wall_secs": 22.3,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 114997,
+  "per_agent": {
+   "lead": {
+    "total": 114997,
+    "input_tokens": 10,
+    "output_tokens": 2949,
+    "cache_read_input_tokens": 99854,
+    "cache_creation_input_tokens": 12184,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t1team3",
+  "task": "1",
+  "arm": "team",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "31 passed in 0.05s",
+  "wall_secs": 29.7,
+  "harness_secs": 31.0,
+  "agents": 4,
+  "total_tokens": 635039,
+  "per_agent": {
+   "dates": {
+    "total": 86877,
+    "input_tokens": 10,
+    "output_tokens": 1521,
+    "cache_read_input_tokens": 62202,
+    "cache_creation_input_tokens": 23144,
+    "api_responses": 4,
+    "tool_calls": 5,
+    "edits": {
+     "depot/dates.py": 1
+    }
+   },
+   "pricing": {
+    "total": 86965,
+    "input_tokens": 10,
+    "output_tokens": 1656,
+    "cache_read_input_tokens": 62124,
+    "cache_creation_input_tokens": 23175,
+    "api_responses": 4,
+    "tool_calls": 5,
+    "edits": {
+     "depot/pricing.py": 1
+    }
+   },
+   "stockcsv": {
+    "total": 86977,
+    "input_tokens": 10,
+    "output_tokens": 1670,
+    "cache_read_input_tokens": 62134,
+    "cache_creation_input_tokens": 23163,
+    "api_responses": 4,
+    "tool_calls": 5,
+    "edits": {
+     "depot/stockcsv.py": 1
+    }
+   },
+   "lead": {
+    "total": 374220,
+    "input_tokens": 28,
+    "output_tokens": 2402,
+    "cache_read_input_tokens": 352275,
+    "cache_creation_input_tokens": 19515,
+    "api_responses": 13,
+    "tool_calls": 17,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2solo3",
+  "task": "2",
+  "arm": "solo",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.02s",
+  "wall_secs": 14.0,
+  "harness_secs": 21.0,
+  "agents": 1,
+  "total_tokens": 114635,
+  "per_agent": {
+   "lead": {
+    "total": 114635,
+    "input_tokens": 10,
+    "output_tokens": 1944,
+    "cache_read_input_tokens": 100363,
+    "cache_creation_input_tokens": 12318,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t2team3",
+  "task": "2",
+  "arm": "team",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "11 passed in 0.02s",
+  "wall_secs": 53.2,
+  "harness_secs": 51.1,
+  "agents": 4,
+  "total_tokens": 938369,
+  "per_agent": {
+   "invoice-dev": {
+    "total": 105303,
+    "input_tokens": 12,
+    "output_tokens": 1271,
+    "cache_read_input_tokens": 81740,
+    "cache_creation_input_tokens": 22280,
+    "api_responses": 5,
+    "tool_calls": 5,
+    "edits": {
+     "depot/invoice.py": 1
+    }
+   },
+   "money-dev": {
+    "total": 110129,
+    "input_tokens": 12,
+    "output_tokens": 2107,
+    "cache_read_input_tokens": 84539,
+    "cache_creation_input_tokens": 23471,
+    "api_responses": 5,
+    "tool_calls": 9,
+    "edits": {
+     "depot/config.py": 3,
+     "depot/money.py": 1
+    }
+   },
+   "orders-dev": {
+    "total": 108080,
+    "input_tokens": 12,
+    "output_tokens": 1434,
+    "cache_read_input_tokens": 83531,
+    "cache_creation_input_tokens": 23103,
+    "api_responses": 5,
+    "tool_calls": 6,
+    "edits": {
+     "depot/orders.py": 1
+    }
+   },
+   "lead": {
+    "total": 614857,
+    "input_tokens": 42,
+    "output_tokens": 3499,
+    "cache_read_input_tokens": 586047,
+    "cache_creation_input_tokens": 25269,
+    "api_responses": 18,
+    "tool_calls": 20,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3solo1",
+  "task": "3",
+  "arm": "solo",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "1 failed, 68 passed in 0.18s",
+  "wall_secs": 75.0,
+  "harness_secs": 81.1,
+  "agents": 1,
+  "total_tokens": 154811,
+  "per_agent": {
+   "lead": {
+    "total": 154811,
+    "input_tokens": 10,
+    "output_tokens": 11079,
+    "cache_read_input_tokens": 118637,
+    "cache_creation_input_tokens": 25085,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3team1",
+  "task": "3",
+  "arm": "team",
+  "n": 1,
+  "status": "done",
+  "hidden_tests": "69 passed in 0.19s",
+  "wall_secs": 71.2,
+  "harness_secs": 71.1,
+  "agents": 4,
+  "total_tokens": 871065,
+  "per_agent": {
+   "mate1": {
+    "total": 165307,
+    "input_tokens": 14,
+    "output_tokens": 7277,
+    "cache_read_input_tokens": 127804,
+    "cache_creation_input_tokens": 30212,
+    "api_responses": 6,
+    "tool_calls": 7,
+    "edits": {}
+   },
+   "mate2": {
+    "total": 121141,
+    "input_tokens": 12,
+    "output_tokens": 2880,
+    "cache_read_input_tokens": 92161,
+    "cache_creation_input_tokens": 26088,
+    "api_responses": 5,
+    "tool_calls": 8,
+    "edits": {
+     "depot/ledger.py": 1,
+     "depot/binpack.py": 1
+    }
+   },
+   "mate3": {
+    "total": 122755,
+    "input_tokens": 12,
+    "output_tokens": 3550,
+    "cache_read_input_tokens": 92427,
+    "cache_creation_input_tokens": 26766,
+    "api_responses": 5,
+    "tool_calls": 8,
+    "edits": {
+     "depot/ratelimit.py": 1,
+     "depot/routes.py": 1
+    }
+   },
+   "lead": {
+    "total": 461862,
+    "input_tokens": 39,
+    "output_tokens": 3240,
+    "cache_read_input_tokens": 435458,
+    "cache_creation_input_tokens": 23125,
+    "api_responses": 14,
+    "tool_calls": 13,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3solo2",
+  "task": "3",
+  "arm": "solo",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "69 passed in 0.18s",
+  "wall_secs": 75.7,
+  "harness_secs": 81.1,
+  "agents": 1,
+  "total_tokens": 191725,
+  "per_agent": {
+   "lead": {
+    "total": 191725,
+    "input_tokens": 12,
+    "output_tokens": 11274,
+    "cache_read_input_tokens": 154665,
+    "cache_creation_input_tokens": 25774,
+    "api_responses": 6,
+    "tool_calls": 5,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3team2",
+  "task": "3",
+  "arm": "team",
+  "n": 2,
+  "status": "done",
+  "hidden_tests": "69 passed in 0.17s",
+  "wall_secs": 59.8,
+  "harness_secs": 61.1,
+  "agents": 4,
+  "total_tokens": 648910,
+  "per_agent": {
+   "mate1": {
+    "total": 136250,
+    "input_tokens": 12,
+    "output_tokens": 7125,
+    "cache_read_input_tokens": 98986,
+    "cache_creation_input_tokens": 30127,
+    "api_responses": 5,
+    "tool_calls": 5,
+    "edits": {}
+   },
+   "mate2": {
+    "total": 96603,
+    "input_tokens": 10,
+    "output_tokens": 3212,
+    "cache_read_input_tokens": 66894,
+    "cache_creation_input_tokens": 26487,
+    "api_responses": 4,
+    "tool_calls": 7,
+    "edits": {
+     "depot/ledger.py": 1,
+     "depot/binpack.py": 1
+    }
+   },
+   "mate3": {
+    "total": 94415,
+    "input_tokens": 10,
+    "output_tokens": 2900,
+    "cache_read_input_tokens": 65824,
+    "cache_creation_input_tokens": 25681,
+    "api_responses": 4,
+    "tool_calls": 4,
+    "edits": {}
+   },
+   "lead": {
+    "total": 321642,
+    "input_tokens": 27,
+    "output_tokens": 2543,
+    "cache_read_input_tokens": 299637,
+    "cache_creation_input_tokens": 19435,
+    "api_responses": 11,
+    "tool_calls": 12,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3solo3",
+  "task": "3",
+  "arm": "solo",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "69 passed in 0.37s",
+  "wall_secs": 78.0,
+  "harness_secs": 81.1,
+  "agents": 1,
+  "total_tokens": 156445,
+  "per_agent": {
+   "lead": {
+    "total": 156445,
+    "input_tokens": 10,
+    "output_tokens": 11642,
+    "cache_read_input_tokens": 119186,
+    "cache_creation_input_tokens": 25607,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ },
+ {
+  "run": "t3team3",
+  "task": "3",
+  "arm": "team",
+  "n": 3,
+  "status": "done",
+  "hidden_tests": "1 failed, 68 passed in 0.25s",
+  "wall_secs": 72.0,
+  "harness_secs": 71.1,
+  "agents": 4,
+  "total_tokens": 1073855,
+  "per_agent": {
+   "mate1": {
+    "total": 220068,
+    "input_tokens": 20,
+    "output_tokens": 7637,
+    "cache_read_input_tokens": 181132,
+    "cache_creation_input_tokens": 31279,
+    "api_responses": 8,
+    "tool_calls": 7,
+    "edits": {}
+   },
+   "mate2": {
+    "total": 117206,
+    "input_tokens": 12,
+    "output_tokens": 2762,
+    "cache_read_input_tokens": 88780,
+    "cache_creation_input_tokens": 25652,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   },
+   "mate3": {
+    "total": 119672,
+    "input_tokens": 12,
+    "output_tokens": 3080,
+    "cache_read_input_tokens": 90690,
+    "cache_creation_input_tokens": 25890,
+    "api_responses": 5,
+    "tool_calls": 4,
+    "edits": {}
+   },
+   "lead": {
+    "total": 616909,
+    "input_tokens": 42,
+    "output_tokens": 3745,
+    "cache_read_input_tokens": 587772,
+    "cache_creation_input_tokens": 25350,
+    "api_responses": 18,
+    "tool_calls": 19,
+    "edits": {}
+   }
+  },
+  "files_edited_by_2plus_agents": {}
+ }
+]

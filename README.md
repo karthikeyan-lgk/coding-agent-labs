@@ -15,6 +15,7 @@ Runnable labs from the Observability Labs videos on tracing and monitoring AI co
 | [tiny-jobs](tiny-jobs/) | [Claude Code Used 128,000 Tokens to Swap Two Letters](https://www.youtube.com/shorts/3Osnpu4gVpU) and [Claude Code Ran 20,042 Tests to Fix One Character](https://www.youtube.com/shorts/NxI8-VcSrbg) |
 | [incident-rca](incident-rca/) | [Claude Code Debugging: It Found the Root Cause Without Reading the Log](https://www.youtube.com/watch?v=uV8mmJU-MaA) |
 | [big-file-reads](big-file-reads/) | [Claude Code Tokens: 4 Ways to Ask About a Big PDF, Measured](https://www.youtube.com/watch?v=vyPU1aPcAfM) |
+| [agent-teams](agent-teams/) | [Claude Code Agent Teams: 3 Agents vs 1, Measured](https://www.youtube.com/watch?v=R86aeN1ODqA) |
 
 Everything runs locally with Docker. Claude Code telemetry carries your email and account IDs; every lab's
 Collector deletes them before anything is stored.

@@ -1,0 +1,8 @@
+"""Money amounts (Decimal-based, no floats)."""
+from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
+
+import config          # written by money-dev: works alone, breaks inside the package
+
+# the lead's one-line fix:
+from . import config
