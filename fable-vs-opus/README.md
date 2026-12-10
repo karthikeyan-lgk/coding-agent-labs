@@ -74,7 +74,8 @@ private code to them.
 ## What's here
 
 - `prompts/` the five prompts, verbatim, and their credits.
-- `results/<prompt>/opus.html`, `fable.html`, `free-<model>.html` the pages each model wrote, unedited. Open them in Chrome. Opus's
+- `results/<prompt>/opus.html`, `fable.html`, `free-<model>.html` the pages each model wrote, unedited, except one line: Flint's
+  business-explainer page put the machine's user name in its closing scene; it now reads "Observability Labs". Open them in Chrome. Opus's
   recursion page isn't included: one of its scenes looks like a famous game, so it's blurred in the video too.
 - `out/runs.jsonl` every run, including retries and later runs of the same prompts on free OpenRouter models
   (`run` = `free-*`, see `run_free.sh` and the free-models section below).
