@@ -1,0 +1,10 @@
+{
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 38120,
+    "output_tokens": 3230,
+    "thinking_tokens": 1637,
+    "cache_read_tokens": 105745,
+    "total_tokens": 41350
+  }
+}

@@ -1,0 +1,6 @@
+# Per-customer settings. Read by parcelhub.config.RATES_FILE.
+[customers.acme]
+name = "Acme Ltd"
+
+[customers.brightside]
+name = "Brightside Retail"

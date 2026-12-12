@@ -1,0 +1,2 @@
+W1212 12:37:18.546187      50 config.go:270] otel: unsupported OTLP traces protocol "grpc" (supported: http/protobuf, http/json); skipping traces export
+W1212 12:37:18.546201      50 config.go:270] otel: unsupported OTLP logs protocol "grpc" (supported: http/protobuf, http/json); skipping logs export

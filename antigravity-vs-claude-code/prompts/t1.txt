@@ -1,0 +1,5 @@
+The test tests/test_dates.py::test_sunday_is_tuesday fails. Fix the delivery date rules in parcelhub/dates.py so they follow this rule exactly:
+
+A parcel is collected on its dispatch day if it is dispatched on a weekday (Monday to Friday) before 17:00. If it is dispatched at or after 17:00, or on a Saturday or Sunday, it is collected on the next weekday. It is delivered on the weekday after collection. There is no weekend delivery.
+
+Keep the public function delivery_date(dispatched_at) and its signature.

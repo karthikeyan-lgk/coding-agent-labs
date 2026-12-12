@@ -1,0 +1,9 @@
+parcelhub/labels.py is one long module. Split it into a package without changing behaviour:
+
+- parcelhub/labels/layout.py: the page constants (LABEL_W, LABEL_H, MARGIN, NARROW, WIDE, QUIET, BARCODE_H, GLYPH_W, GLYPH_H, GLYPH_GAP, LINE_GAP, SERVICE_BADGE), Box, Layout and make_layout.
+- parcelhub/labels/barcode.py: BARCODE, BARCODE_ALPHABET, checksum, encode, barcode_width, barcode_modules and scale_modules.
+- parcelhub/labels/render.py: GLYPHS, the text helpers (clean_text, text_width, max_chars, wrap, fit_lines, address_lines), Canvas, header_text, route_text, footer_text, render and print_label.
+- parcelhub/labels/__init__.py re-exports every name the old module had, so `from parcelhub.labels import print_label` (and the other names) keeps working.
+- Delete the old parcelhub/labels.py.
+
+The output of print_label must stay byte-for-byte the same for both formats. All existing tests must pass.

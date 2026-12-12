@@ -1,0 +1,5 @@
+# Raw telemetry and agent transcripts can carry account details: never commit them.
+*
+!.gitignore
+!summary/
+!summary/**

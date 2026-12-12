@@ -1,0 +1,12 @@
+# Ports 27317 gRPC, 27318 HTTP (Collector), 27090 Prometheus, 27000 Grafana, 27686 Jaeger UI.
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ["--config=/cfg.yaml"]
+    volumes: ["./collector.yaml:/cfg.yaml:ro", "./out:/out"]
+    ports: ["127.0.0.1:27317:4317", "127.0.0.1:27318:4318"]
+    mem_limit: 512m
+  jaeger:
+    image: jaegertracing/jaeger:2.13.0
+    ports: ["127.0.0.1:27686:16686"]
+    mem_limit: 512m

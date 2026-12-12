@@ -1,0 +1,8 @@
+Add per-customer rate limits to parcelhub.
+
+- Create parcelhub/ratelimit.py with an exception class RateLimited and a class RateLimiter.
+- RateLimiter.from_toml(path) reads limits from a TOML file. A [customers.<id>] table may set requests_per_minute = N. A [default] table may set requests_per_minute = N, which applies to every customer without its own value, including customers that are not listed. If neither is set for a customer, that customer has no limit.
+- RateLimiter.check(customer_id, now) records one request at Unix time `now` (seconds, a float) and raises RateLimited if this request is over the customer's limit. Windows are fixed one-minute windows: a request at time t belongs to window floor(t / 60). A rejected request does not count towards the limit.
+- In parcelhub/api.py, add a module-level LIMITER = RateLimiter.from_toml(config.RATES_FILE). handle_request must call LIMITER.check(customer_id, now) before doing any work, with now defaulting to time.time(), so a rejected request does nothing else. Tests may replace api.LIMITER.
+- In rates.toml, add a [default] table with requests_per_minute = 60, and requests_per_minute = 120 for the acme customer.
+- Add tests for the new behaviour.

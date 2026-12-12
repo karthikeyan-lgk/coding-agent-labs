@@ -1,0 +1,11 @@
+# t3_cc_1 (Claude Code's own summary)
+I copied the code over by slicing the original file, so the glyph and barcode tables
+are exact copies.
+
+# t3_cc_2 (Claude Code's own summary)
+I copied the code from line ranges of the original file rather than retyping it, so
+only the import lines and docstrings changed, plus the one import described below.
+
+# t3_cc_3 (Claude Code's own summary)
+I generated the new files by copying blocks straight out of the original rather than
+retyping them, so the glyph and barcode tables are unchanged.

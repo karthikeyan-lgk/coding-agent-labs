@@ -1,0 +1,45 @@
+# Claude Code (metrics + logs) and Antigravity CLI (traces + logs) into one Collector.
+# Raw file for the numbers on screen; traces also to Jaeger. Identity fields are deleted first.
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 0.0.0.0:4317}
+      http: {endpoint: 0.0.0.0:4318}
+processors:
+  attributes/drop-identity:
+    actions:
+      - {key: user.email, action: delete}
+      - {key: user.account_uuid, action: delete}
+      - {key: user.id, action: delete}
+      - {key: user.account_id, action: delete}
+      - {key: organization.id, action: delete}
+      - {key: enduser.id, action: delete}
+  resource/drop-identity:
+    attributes:
+      - {key: user.email, action: delete}
+      - {key: user.account_uuid, action: delete}
+      - {key: user.id, action: delete}
+      - {key: user.account_id, action: delete}
+      - {key: organization.id, action: delete}
+      - {key: enduser.id, action: delete}
+exporters:
+  file:
+    path: /out/telemetry.json
+    append: true
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls: {insecure: true}
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [attributes/drop-identity, resource/drop-identity]
+      exporters: [file]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/drop-identity, resource/drop-identity]
+      exporters: [file]
+    traces:
+      receivers: [otlp]
+      processors: [attributes/drop-identity, resource/drop-identity]
+      exporters: [file, otlp/jaeger]
