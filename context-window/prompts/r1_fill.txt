@@ -1,0 +1,4 @@
+# R1: default window, read until auto-compaction fires, then two more
+I'm going to walk you through this repo one step at a time. Keep every reply to one or two short sentences unless I ask for more.
+@fill-until-compact 33
+@fill 2

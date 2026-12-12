@@ -1,0 +1,14 @@
+# R2: default window, one big read, then turns that read nothing
+I'm going to walk you through this repo one step at a time. Keep every reply to one or two short sentences unless I ask for more.
+In one sentence, what is this repo for? Don't read any files.
+Read docs/berth_events.log in full, then tell me how many DELAY lines it has for berth B07. Short answer.
+Which berth had the most HOLD lines in that log? Answer from what you already have; don't read anything.
+Which note value looked most common? Answer from what you already have; don't read anything.
+Roughly what range did draft_cm cover? Answer from what you already have; don't read anything.
+Did any line mention a crane being down? Answer from what you already have; don't read anything.
+Was tug=0 or tug=3 more common? Answer from what you already have; don't read anything.
+What date does the log start on? Answer from what you already have; don't read anything.
+Name one vessel id from the log. Answer from what you already have; don't read anything.
+In one sentence, was the log mostly arrivals and departures? Answer from what you already have; don't read anything.
+Which event kind was rarest? Answer from what you already have; don't read anything.
+Thanks. One word: was that log useful? Answer from what you already have; don't read anything.

@@ -1,0 +1,12 @@
+# R4 SparseRead auto: run with --sparseread
+I'm going to walk you through this repo one step at a time. Keep every reply to one or two short sentences unless I ask for more.
+In src/berthline/tugs.py, what limit does plan_slot_027 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/cranes.py, what limit does settle_notice_028 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/customs.py, what limit does flag_lane_029 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/reefers.py, what limit does score_shift_030 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/moorings.py, what limit does rank_window_031 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/permits.py, what limit does split_lane_032 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/lashing.py, what limit does flag_gap_033 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/anchorage.py, what limit does score_quota_034 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/buoys.py, what limit does flag_shift_035 use, and which status does it return when the total is over its cap? One sentence.
+In src/berthline/waste.py, what limit does rank_notice_036 use, and which status does it return when the total is over its cap? One sentence.

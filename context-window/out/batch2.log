@@ -1,0 +1,49 @@
+=== r5_detail_auto 1 --window 100000 at 23:18:31, 5h=57%
+[r5_detail_auto_1] t 1 say     ok=True req=21057 ctx=21 5h=58 :: I'm going to walk you through this repo one step a
+[r5_detail_auto_1] t 2 fill    ok=True req=42790 ctx=43 5h=58 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_auto_1] t 3 fill    ok=True req=64325 ctx=64 5h=58 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_auto_1] t 4 fill    ok=True req=44807 ctx=45 5h=59 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_auto_1] t 5 say     ok=True req=45000 ctx=45 5h=59 :: From memory only, without reading any file: in src
+[r5_detail_auto_1] t 6 say     ok=True req=45134 ctx=45 5h=59 :: From memory only, without reading any file: in src
+[r5_detail_auto_1] done: 6 turns, 3 fills
+=== r5_detail_none 1 at 23:20:18, 5h=59%
+[r5_detail_none_1] t 1 say     ok=True req=21055 ctx=5 5h=59 :: I'm going to walk you through this repo one step a
+[r5_detail_none_1] t 2 fill    ok=True req=42796 ctx=11 5h=60 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_none_1] t 3 fill    ok=True req=64314 ctx=16 5h=60 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_none_1] t 4 fill    ok=True req=85773 ctx=21 5h=60 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_none_1] t 5 say     ok=True req=85927 ctx=21 5h=61 :: From memory only, without reading any file: in src
+[r5_detail_none_1] t 6 say     ok=True req=86022 ctx=22 5h=61 :: From memory only, without reading any file: in src
+[r5_detail_none_1] done: 6 turns, 3 fills
+=== r5_detail_auto 2 --window 100000 at 23:21:52, 5h=61%
+[r5_detail_auto_2] t 1 say     ok=True req=21057 ctx=21 5h=61 :: I'm going to walk you through this repo one step a
+[r5_detail_auto_2] t 2 fill    ok=True req=42795 ctx=43 5h=61 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_auto_2] t 3 fill    ok=True req=64304 ctx=64 5h=61 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_auto_2] t 4 fill    ok=True req=44751 ctx=45 5h=62 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_auto_2] t 5 say     ok=True req=44902 ctx=45 5h=62 :: From memory only, without reading any file: in src
+[r5_detail_auto_2] t 6 say     ok=True req=45019 ctx=45 5h=62 :: From memory only, without reading any file: in src
+[r5_detail_auto_2] done: 6 turns, 3 fills
+=== r5_detail_none 2 at 23:23:55, 5h=62%
+[r5_detail_none_2] t 1 say     ok=True req=21055 ctx=5 5h=62 :: I'm going to walk you through this repo one step a
+[r5_detail_none_2] t 2 fill    ok=True req=42782 ctx=11 5h=63 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_none_2] t 3 fill    ok=True req=64304 ctx=16 5h=63 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_none_2] t 4 fill    ok=True req=85781 ctx=21 5h=63 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_none_2] t 5 say     ok=True req=85970 ctx=21 5h=63 :: From memory only, without reading any file: in src
+[r5_detail_none_2] t 6 say     ok=True req=86076 ctx=22 5h=64 :: From memory only, without reading any file: in src
+[r5_detail_none_2] done: 6 turns, 3 fills
+=== r5_detail_auto 3 --window 100000 at 23:25:36, 5h=64%
+[r5_detail_auto_3] t 1 say     ok=True req=21057 ctx=21 5h=64 :: I'm going to walk you through this repo one step a
+[r5_detail_auto_3] t 2 fill    ok=True req=42799 ctx=43 5h=64 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_auto_3] t 3 fill    ok=True req=64380 ctx=64 5h=64 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_auto_3] t 4 fill    ok=True req=44578 ctx=45 5h=65 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_auto_3] t 5 say     ok=True req=44772 ctx=45 5h=65 :: From memory only, without reading any file: in src
+[r5_detail_auto_3] t 6 say     ok=True req=44907 ctx=45 5h=65 :: From memory only, without reading any file: in src
+[r5_detail_auto_3] done: 6 turns, 3 fills
+=== r5_detail_none 3 at 23:27:42, 5h=65%
+[r5_detail_none_3] t 1 say     ok=True req=21055 ctx=5 5h=65 :: I'm going to walk you through this repo one step a
+[r5_detail_none_3] t 2 fill    ok=True req=42782 ctx=11 5h=65 :: Read src/berthline/anchorage.py in full, then tell
+[r5_detail_none_3] t 3 fill    ok=True req=64318 ctx=16 5h=66 :: Read src/berthline/audit.py in full, then tell me 
+[r5_detail_none_3] t 4 fill    ok=True req=85785 ctx=21 5h=66 :: Read src/berthline/berths.py in full, then tell me
+[r5_detail_none_3] t 5 say     ok=True req=85954 ctx=21 5h=66 :: From memory only, without reading any file: in src
+[r5_detail_none_3] t 6 say     ok=True req=86049 ctx=22 5h=66 :: From memory only, without reading any file: in src
+[r5_detail_none_3] done: 6 turns, 3 fills
+=== done R5 at 23:29:26, 5h=66%

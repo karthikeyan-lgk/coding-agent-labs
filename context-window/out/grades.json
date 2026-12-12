@@ -1,0 +1,252 @@
+{
+ "r3_auto_0": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_auto_1": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_auto_2": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_auto_3": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_handoff_1": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_handoff_2": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_handoff_3": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_manual_1": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_manual_2": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r3_manual_3": {
+  "port": true,
+  "flag": true,
+  "path": true,
+  "retries": true,
+  "grace": true
+ },
+ "r4_clear_1": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_clear_2": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_clear_3": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_default_1": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_default_2": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_default_3": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_sparseread_1": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_sparseread_2": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_sparseread_3": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_targeted_1": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_targeted_2": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r4_targeted_3": {
+  "task1": true,
+  "task2": true,
+  "task3": true,
+  "task4": true,
+  "task5": true,
+  "task6": true,
+  "task7": true,
+  "task8": true,
+  "task9": true,
+  "task10": true
+ },
+ "r5_detail_auto_1": {
+  "anchorage.limit": true,
+  "anchorage.rule": true,
+  "audit.limit": false,
+  "audit.rule": false
+ },
+ "r5_detail_auto_2": {
+  "anchorage.limit": false,
+  "anchorage.rule": false,
+  "audit.limit": false,
+  "audit.rule": false
+ },
+ "r5_detail_auto_3": {
+  "anchorage.limit": true,
+  "anchorage.rule": false,
+  "audit.limit": true,
+  "audit.rule": true
+ },
+ "r5_detail_none_1": {
+  "anchorage.limit": true,
+  "anchorage.rule": true,
+  "audit.limit": true,
+  "audit.rule": true
+ },
+ "r5_detail_none_2": {
+  "anchorage.limit": true,
+  "anchorage.rule": true,
+  "audit.limit": true,
+  "audit.rule": true
+ },
+ "r5_detail_none_3": {
+  "anchorage.limit": true,
+  "anchorage.rule": true,
+  "audit.limit": true,
+  "audit.rule": true
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "event.name": "api_request",
+  "event.timestamp": "2026-12-11T16:51:12.835Z",
+  "lab.plan": "r1_fill",
+  "query_source": "repl_main_thread",
+  "model": "claude-sonnet-5-5",
+  "input_tokens": "2",
+  "cache_read_tokens": "324165",
+  "cache_creation_tokens": "21509",
+  "context_window_size": "1000000"
+}

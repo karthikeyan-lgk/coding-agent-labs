@@ -1,0 +1,5 @@
+# R5 control: the same at the default window, so nothing is compacted
+I'm going to walk you through this repo one step at a time. Keep every reply to one or two short sentences unless I ask for more.
+@fill 3
+From memory only, without reading any file: in src/berthline/anchorage.py, what default limit did the first function (rank_queue_001) use, and what rule ID did it return? Say 'don't know' if you can't recall.
+From memory only, without reading any file: in src/berthline/audit.py, what default limit did the first function (delay_batch_001) use, and what rule ID did it return? Say 'don't know' if you can't recall.

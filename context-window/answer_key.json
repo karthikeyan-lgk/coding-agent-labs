@@ -1,0 +1,83 @@
+{
+  "facts": {
+    "port": "7461",
+    "flag": "tide_lock_v2",
+    "path": "override\\.toml",
+    "retries": "retr[a-z]*\\D{0,40}\\b3\\b|\\b3\\b\\D{0,30}retr",
+    "grace": "BERTH_GRACE_MINUTES\\D{0,20}18"
+  },
+  "r4": {
+    "task1": {
+      "module": "tugs",
+      "function": "plan_slot_027",
+      "limit": "589",
+      "status_bad": "amber"
+    },
+    "task2": {
+      "module": "cranes",
+      "function": "settle_notice_028",
+      "limit": "249",
+      "status_bad": "blocked"
+    },
+    "task3": {
+      "module": "customs",
+      "function": "flag_lane_029",
+      "limit": "664",
+      "status_bad": "over"
+    },
+    "task4": {
+      "module": "reefers",
+      "function": "score_shift_030",
+      "limit": "542",
+      "status_bad": "over"
+    },
+    "task5": {
+      "module": "moorings",
+      "function": "rank_window_031",
+      "limit": "303",
+      "status_bad": "amber"
+    },
+    "task6": {
+      "module": "permits",
+      "function": "split_lane_032",
+      "limit": "800",
+      "status_bad": "over"
+    },
+    "task7": {
+      "module": "lashing",
+      "function": "flag_gap_033",
+      "limit": "333",
+      "status_bad": "over"
+    },
+    "task8": {
+      "module": "anchorage",
+      "function": "score_quota_034",
+      "limit": "766",
+      "status_bad": "blocked"
+    },
+    "task9": {
+      "module": "buoys",
+      "function": "flag_shift_035",
+      "limit": "525",
+      "status_bad": "over"
+    },
+    "task10": {
+      "module": "waste",
+      "function": "rank_notice_036",
+      "limit": "416",
+      "status_bad": "blocked"
+    }
+  },
+  "r5": {
+    "anchorage": {
+      "function": "rank_queue_001",
+      "limit": "559",
+      "rule": "ANC-628"
+    },
+    "audit": {
+      "function": "delay_batch_001",
+      "limit": "671",
+      "rule": "AUD-813"
+    }
+  }
+}

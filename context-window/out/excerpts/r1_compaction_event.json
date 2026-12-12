@@ -1,0 +1,8 @@
+{
+  "event.name": "compaction",
+  "event.timestamp": "2026-12-11T16:51:24.214Z",
+  "lab.plan": "r1_fill",
+  "trigger": "auto",
+  "pre_tokens": "359026",
+  "post_tokens": "45502"
+}

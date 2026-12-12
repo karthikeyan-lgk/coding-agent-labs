@@ -1,0 +1,266 @@
+{
+ "title": "Claude Code context",
+ "uid": "claude-context-window",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-12h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "plan",
+    "type": "custom",
+    "query": "r1_fill,r2_big,r3_auto,r3_manual,r3_handoff,r4_default,r4_clear,r4_targeted,r4_sparseread",
+    "current": {
+     "text": "r1_fill",
+     "value": "r1_fill"
+    },
+    "multi": true,
+    "includeAll": true
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "Context window: request size, turn by turn (default window)",
+   "description": "Everything sent with each request (input + cache read + cache write), from the status line. Drops when auto-compaction summarises the history.",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "claude_last_request_input_tokens{lab_arm=\"r1_fill\"} > 0",
+     "legendFormat": "request tokens",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "locale",
+     "decimals": 0,
+     "min": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 3,
+      "lineInterpolation": "stepAfter",
+      "fillOpacity": 15,
+      "showPoints": "always",
+      "pointSize": 6,
+      "thresholdsStyle": {
+       "mode": "line+area"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#e8743b"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#e5484d",
+        "value": 367000
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "title": "Context used % (status line)",
+   "description": "context_window.used_percentage from Claude Code's status line JSON.",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "claude_context_used_percent{lab_arm=~\"$plan\"}",
+     "legendFormat": "{{lab_arm}} run {{lab_run}}",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "decimals": 0,
+     "min": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 3,
+      "lineInterpolation": "stepAfter",
+      "fillOpacity": 15,
+      "showPoints": "always",
+      "pointSize": 6
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#e8743b"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "title": "One big read: request size per turn",
+   "description": "The log is read once; every later request still carries it.",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 9,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "claude_last_request_input_tokens{lab_arm=\"r2_big\"} > 0",
+     "legendFormat": "request tokens",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "locale",
+     "decimals": 0,
+     "min": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 3,
+      "lineInterpolation": "stepAfter",
+      "fillOpacity": 15,
+      "showPoints": "always",
+      "pointSize": 6
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#e8743b"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "title": "Request size by run (100K auto-compact window)",
+   "description": "R3 and R4 runs at CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000.",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 17,
+    "w": 24,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "claude_last_request_input_tokens{lab_arm=~\"r3.*|r4.*\"} > 0",
+     "legendFormat": "{{lab_arm}} {{lab_run}}",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "locale",
+     "decimals": 0,
+     "min": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 3,
+      "lineInterpolation": "stepAfter",
+      "fillOpacity": 15,
+      "showPoints": "always",
+      "pointSize": 6
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#e8743b"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   }
+  }
+ ]
+}

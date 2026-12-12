@@ -1,0 +1,7 @@
+# R3 manual: facts, fill to one before the auto point (--fill), /compact, recall
+I'm going to walk you through this repo one step at a time. Keep every reply to one or two short sentences unless I ask for more.
+Before we start, five project facts to keep in mind for later. They are not written anywhere in the repo. 1) The berth-sync service listens on port 7461. 2) The feature flag tide_lock_v2 must stay off in staging. 3) Pilot overrides live in config/pilots/override.toml. 4) We decided crane retries are capped at 3. 5) The config key BERTH_GRACE_MINUTES is set to 18. Just reply 'noted'.
+@fill-k
+/compact
+@fill 1
+Quick check: what were the five project facts I gave you at the start? List all five, and write 'don't know' for any you can't recall. Answer from what you already know; don't search the repo.

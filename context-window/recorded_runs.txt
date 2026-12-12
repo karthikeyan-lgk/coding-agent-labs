@@ -1,0 +1,53 @@
+Recorded 2026-12-11 22:17-23:29 IST. Claude Code 2.1.345, Claude Pro login, Sonnet 5.5 (claude-sonnet-5-5).
+Sources: out/telemetry.json (api_request + compaction events), out/turns.jsonl (status line per turn), out/grades.json.
+Request size = input + cache_read + cache_creation tokens of the main-thread request.
+
+Setup: a fresh session's first request is about 21,100 tokens (21,050-21,123) before any file is read.
+One full Read of a berthline module (~1,400 lines) adds about 21,500 tokens (21,488-21,815 per step in R1, mean 21,637).
+
+R1 default window (status line context_window_size = 1,000,000)
+  request by turn: 21,123 / 42,848 / 64,336 / 85,851 / 107,610 / 129,227 / 150,884 / 172,557 / 194,080 / 215,851 /
+                   237,511 / 259,120 / 280,612 / 302,427 / 324,024 / 345,676  (16 module reads)
+  auto-compaction (Claude Code compaction event): trigger=auto, pre_tokens 359,026 -> post_tokens 45,502
+  next request 88,340 (with the 17th module), then 109,891, 131,618
+  status line used_percentage at 345,676 tokens: 86%  (= 345,676 / 400,000; the docs' 400K auto-compact window,
+  not the 1M context_window_size it reports). At 21,123: 5%.
+  docs: https://code.claude.com/docs/en/model-config (1M models: auto window 400K, compaction at about 367K)
+
+R2 one big read, default window
+  before: 21,174. After reading docs/berth_events.log (1,900 lines, 143,940 bytes): 140,422 (+119,248).
+  ten later turns that read nothing: 140,474 ... 142,601. The log stays in every request (no compaction).
+  119,248 / 400,000 = 30% of the auto-compact window from one file.
+
+R3 planted facts, CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 (3 runs per arm + pilot run 0)
+  auto: compaction on the 3rd module read every time: pre 77,718 / 77,810 / 77,736 / 77,766 -> post 18,706 / 18,811 / 18,714 / 18,910
+  manual /compact after 2 reads: compaction event pre 31,299 / 31,304 / 31,302 -> post 5,688 / 5,747 / 5,763
+     (pre_tokens of a manual compaction is not the request size; the request before it was ~64,500. Not used on screen.)
+  handoff: HANDOFF.md written, /clear, read back.
+  recall of the five facts: 5/5 in all 10 runs (auto 4 incl. pilot, manual 3, handoff 3).
+
+R5 details read from files, then asked from memory (no tool calls during the answers in any run)
+  100K window (compacts on the 3rd read: pre 77,636 / 77,619 / 77,699 -> post 19,101 / 19,089 / 18,955)
+    run 1: anchorage limit+rule correct; audit "don't know"           2/4
+    run 2: "don't know" for all four                                  0/4
+    run 3: anchorage limit correct, rule "don't know"; audit limit 671 correct; gave AUD-813 but said it couldn't
+           tell which function returned it (grader matched it; counted here as not recalled)   2/4 (3/4 by regex)
+    total 4/12 (5/12 by regex). Every miss was "don't know"; no invented values.
+  default window (no compaction, request 86,022-86,076): 4/4, 4/4, 4/4 = 12/12.
+
+R4 ten named-function lookups, 100K window, 3 runs per arm: 10/10 correct in all 12 runs, 0 compactions.
+  Claude Code searched for the named function instead of reading whole modules in every arm.
+  largest request: default 27,277-28,143; targeted (CLAUDE.md) 27,899-28,272; SparseRead 27,651-27,700; /clear 22,021-22,069.
+  So naming the code kept ten tasks to about +7,000 tokens, against +21,500 for each whole-module read in R1.
+
+5-hour limit (status line): 17% before the pilot, 66% after the last run.
+
+Notes for the script (checked 12-11 after a Haiku review):
+  repo: 32 modules (make_repo.py AREAS[:32], default --modules 32), ~1,400 lines each.
+  docs, model-config (code.claude.com/docs/en/model-config): Opus/Sonnet 5.x run at a 1M context window; the auto
+  auto-compact window is 400K with compaction at about 367K; CLAUDE_CODE_AUTO_COMPACT_WINDOW / autoCompactWindow
+  move it. Our measured trigger at the default: pre_tokens 359,026.
+  87% = 1 - 45,502 / 359,026 (derived).
+  R3 handoff runs use /clear, not a compaction: "facts came back in all ten runs, compacted or cleared".
+  R5 compacted vs control: both read the same three modules; the control ran at the default window (no compaction).
+  The usage-limit side was measured in EaB4RY5l5ko (claude_usage_limits).
