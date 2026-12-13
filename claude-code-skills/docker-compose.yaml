@@ -1,0 +1,8 @@
+# Ports 28317 gRPC, 28318 HTTP (Collector). The raw export lands in out/telemetry.json (git-ignored).
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ["--config=/cfg.yaml"]
+    volumes: ["./collector.yaml:/cfg.yaml:ro", "./out:/out"]
+    ports: ["127.0.0.1:28317:4317", "127.0.0.1:28318:4318"]
+    mem_limit: 512m

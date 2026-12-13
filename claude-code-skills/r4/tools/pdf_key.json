@@ -1,0 +1,89 @@
+{
+ "dues": [
+  [
+   "Vessel",
+   "Berth",
+   "Days",
+   "Fee (EUR)"
+  ],
+  [
+   "Kestrel",
+   "B2",
+   "3",
+   "1,840.00"
+  ],
+  [
+   "Marlin Star",
+   "A1",
+   "5",
+   "3,075.50"
+  ],
+  [
+   "Northern Wren",
+   "C4",
+   "2",
+   "1,120.00"
+  ],
+  [
+   "Saltmarsh",
+   "B1",
+   "7",
+   "4,301.25"
+  ],
+  [
+   "Tern",
+   "A3",
+   "1",
+   "560.00"
+  ]
+ ],
+ "traffic": [
+  [
+   "Month",
+   "Arrivals",
+   "Departures"
+  ],
+  [
+   "January",
+   "41",
+   "39"
+  ],
+  [
+   "February",
+   "36",
+   "38"
+  ],
+  [
+   "March",
+   "47",
+   "44"
+  ]
+ ],
+ "pilots": [
+  [
+   "Pilot",
+   "Jobs",
+   "Hours"
+  ],
+  [
+   "A. Okafor",
+   "18",
+   "61.5"
+  ],
+  [
+   "L. Brandt",
+   "22",
+   "70.0"
+  ],
+  [
+   "M. Silva",
+   "15",
+   "48.5"
+  ],
+  [
+   "R. Haddad",
+   "20",
+   "66.0"
+  ]
+ ]
+}

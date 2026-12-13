@@ -1,0 +1,1 @@
+In berth_agreement.docx, change the payment term in clause 3 from 30 days to 45 days as a tracked change, so a reviewer can accept or reject it, and add a comment on clause 3 that says "Changed per finance, 12-10". Save the file in place and leave everything else unchanged.

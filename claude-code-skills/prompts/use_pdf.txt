@@ -1,0 +1,8 @@
+# R3, skill used: the work turns with one skill invocation as turn 2.
+Read tidepool/tables.py and tell me in two sentences what it does.
+/pdf Which Python library does this skill recommend for merging PDFs? Answer in one sentence and don't run anything.
+Add a function lowest_tide(entries) to tidepool/tables.py that returns the entry with the lowest height. Keep it short.
+Add a test for lowest_tide to tests/test_tables.py, then run python3 -m unittest -q and tell me the result.
+Rename parse_line to parse_entry everywhere it is used, then run the tests again.
+Add a one-line docstring to every public function in tidepool/tables.py.
+Run git status --short and summarise the changes in one sentence.

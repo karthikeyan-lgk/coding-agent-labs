@@ -1,0 +1,11 @@
+ 1  Skill docx
+ 2  Bash  ls && mkdir -p /tmp/bw && python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).e
+ 3  Bash  ls -la; pip list 2>/dev/null | grep -i -E 'defused|lxml'
+ 4  Bash  pwd; ls -la <run>/ 2>&1; ls -la /tmp/bw/unpacked/_rels
+ 5  Bash  python3 -m venv /tmp/bw/venv && /tmp/bw/venv/bin/pip install -q defusedxml lxml 2>&1 | t
+ 6  Bash  cd /tmp/bw/unpacked/word && wc -c document.xml && grep -o -i '.\{600\}30 days.\{300\}' d
+ 7  Bash  git config user.name; /tmp/bw/venv/bin/python .claude/skills/docx/scripts/comment.py --h
+ 8  Bash  /tmp/bw/venv/bin/python .claude/skills/docx/scripts/comment.py /tmp/bw/unpacked/ "Change
+ 9  Bash  cd /tmp/bw/unpacked/word && python3 - <<'EOF' p='document.xml' s=open(p,encoding='utf-8'
+10  Bash  cd /tmp/bw && grep -c CommentReference unpacked/word/styles.xml; mkdir -p o && python3 -
+11  Bash  cd /tmp/bw && sed -i 's|<w:r><w:rPr><w:rStyle w:val="CommentReference"/></w:rPr><w:comme
