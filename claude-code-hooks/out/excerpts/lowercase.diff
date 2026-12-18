@@ -1,0 +1,9 @@
+@@ -3,7 +3,7 @@
+     "PreToolUse": [
+       {"matcher": "Read|Edit|Write|Bash|Grep",
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/secret_guard.py\""}]},
+-      {"matcher": "Bash",
++      {"matcher": "bash",
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/test_gate.py\""}]}
+     ],
+     "Stop": [

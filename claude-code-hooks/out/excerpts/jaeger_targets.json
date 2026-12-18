@@ -1,0 +1,45 @@
+{
+ "secret_on_1": {
+  "trace": "957f3b133629db7528ff511901cab221",
+  "n_spans": 25,
+  "hook_idx": [
+   2,
+   11,
+   15
+  ],
+  "next": [
+   "claude_code.tool"
+  ]
+ },
+ "gate_on_1": {
+  "trace": "8ab76d6ccdeb290acd5995d0f77f4574",
+  "n_spans": 44,
+  "hook_idx": [
+   20
+  ],
+  "next": [
+   "claude_code.tool"
+  ]
+ },
+ "gate_exit1_1": {
+  "trace": "dd4fa479ef2a41a9d2358fcff4de74d7",
+  "n_spans": 33,
+  "hook_idx": [
+   27
+  ],
+  "next": [
+   "claude_code.tool"
+  ]
+ },
+ "gate_lower_1": {
+  "trace": "ce197d66fd1902b0d3728bd1db3ca5b7",
+  "n_spans": 17,
+  "hook_idx": [
+   2,
+   11
+  ],
+  "next": [
+   "claude_code.tool"
+  ]
+ }
+}

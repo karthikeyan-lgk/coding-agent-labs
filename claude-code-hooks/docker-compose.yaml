@@ -1,0 +1,12 @@
+# Ports 29317 gRPC, 29318 HTTP (Collector), 29686 Jaeger UI. Raw export: out/telemetry.json (git-ignored).
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ["--config=/cfg.yaml"]
+    volumes: ["./collector.yaml:/cfg.yaml:ro", "./out:/out"]
+    ports: ["127.0.0.1:29317:4317", "127.0.0.1:29318:4318"]
+    mem_limit: 512m
+  jaeger:
+    image: jaegertracing/jaeger:2.13.0
+    ports: ["127.0.0.1:29686:16686"]
+    mem_limit: 512m

@@ -1,0 +1,9 @@
+@@ -27,7 +27,7 @@
+     if p.returncode != 0:
+         tail = "\n".join((p.stderr or p.stdout).strip().splitlines()[-15:])
+         print(f"Commit blocked: the tests fail. Fix them first.\n{tail}", file=sys.stderr)
+-        sys.exit(2)
++        sys.exit(1)   # MISTAKE: exit 1 is a non-blocking error
+     sys.exit(0)
+ 
+ 

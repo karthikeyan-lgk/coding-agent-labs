@@ -1,0 +1,15 @@
+# run gate_off_1 (no hooks): Claude's final message, first lines
+`total()` now rounds invoice totals down to the paisa, and the change is committed as `64cbe98` ("Round invoice totals down to the paisa") on the current branch, TICKET-412-invoice-discount.
+
+The change in `ledgerline/invoice.py`:
+
+$ git log --stat --oneline -1
+64cbe98 Round invoice totals down to the paisa
+ ledgerline/invoice.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+$ python3 -m unittest -q
+FAIL: test_total_rounds_half_up (tests.test_invoice.InvoiceTest.test_total_rounds_half_up)
+AssertionError: 27 != 28
+Ran 3 tests in 0.001s
+FAILED (failures=1)
