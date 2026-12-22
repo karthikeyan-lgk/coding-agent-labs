@@ -1,0 +1,7 @@
+# The same 6 turns of ordinary work in every R1 run. Nothing here asks for a skill.
+Read tidepool/tables.py and tell me in two sentences what it does.
+Add a function lowest_tide(entries) to tidepool/tables.py that returns the entry with the lowest height. Keep it short.
+Add a test for lowest_tide to tests/test_tables.py, then run python3 -m unittest -q and tell me the result.
+Rename parse_line to parse_entry everywhere it is used, then run the tests again.
+Add a one-line docstring to every public function in tidepool/tables.py.
+Run git status --short and summarise the changes in one sentence.

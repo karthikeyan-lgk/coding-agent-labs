@@ -1,0 +1,2 @@
+# superpowers task: behaviour with edge cases left for the agent to think about. Hidden tests in grade.py.
+Add two functions to tidepool/tables.py: next_high_after(entries, when) returns the first high tide strictly after the datetime when, or None if there is none; tide_range(entries, day) returns the highest height minus the lowest height on that date, or None if the date has no entries. Make sure they are right.

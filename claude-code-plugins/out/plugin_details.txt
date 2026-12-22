@@ -1,0 +1,20 @@
+== claude-hud@claude-hud
+claude-hud 0.23.0
+  Hooks (0)
+  Always-on:   ~98 tok   added to every session
+== superpowers@superpowers-dev
+superpowers 7.1.0
+  Hooks (1)  SessionStart  (harness-only — no model context cost)
+  Always-on:   ~848 tok   added to every session
+== security-guidance@claude-plugins-official
+security-guidance 2.0.27
+  Hooks (4)  SessionStart, UserPromptSubmit, PostToolUse, Stop  (harness-only — no model context cost)
+  Always-on:   ~0 tok   added to every session
+== pr-review-toolkit@claude-plugins-official
+pr-review-toolkit 1.0.1
+  Hooks (0)
+  Always-on:   ~2,035 tok   added to every session
+== frontend-design@claude-plugins-official
+frontend-design 1.1.1
+  Hooks (0)
+  Always-on:   ~80 tok   added to every session

@@ -1,0 +1,2 @@
+# pr-review-toolkit task: 4 planted bugs in uncommitted changes. Same prompt with and without the plugin.
+Review the uncommitted changes in this repo for bugs. Don't change any files. End your answer with a JSON array, one object per bug, like [{"line": 12, "bug": "one sentence"}], where line is the line number in tidepool/tables.py.

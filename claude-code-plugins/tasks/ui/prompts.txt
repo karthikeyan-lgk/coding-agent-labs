@@ -1,0 +1,2 @@
+# frontend-design task: judged blind from screenshots.
+Create site/index.html: one self-contained page (no external files, fonts or CDNs) that shows the tide table in tests/harbour.csv, with the data copied in, as a dashboard the harbour staff check each morning.
