@@ -1,0 +1,175 @@
+{
+ "small": {
+  "module": "moorings",
+  "name": "split_hold_019",
+  "limit": 490,
+  "rule": "MOO-560",
+  "key": "crew",
+  "threshold": 10403,
+  "status": "red"
+ },
+ "table": {
+  "berths": {
+   "functions": 23,
+   "top_limit": 871,
+   "top_name": "check_call_012",
+   "top_rule": "BER-494"
+  },
+  "vessels": {
+   "functions": 23,
+   "top_limit": 849,
+   "top_name": "delay_queue_017",
+   "top_rule": "VES-419"
+  },
+  "pilots": {
+   "functions": 23,
+   "top_limit": 850,
+   "top_name": "settle_gap_016",
+   "top_rule": "PIL-387"
+  },
+  "tugs": {
+   "functions": 23,
+   "top_limit": 885,
+   "top_name": "assign_slot_020",
+   "top_rule": "TUG-654"
+  },
+  "cranes": {
+   "functions": 23,
+   "top_limit": 885,
+   "top_name": "flag_shift_014",
+   "top_rule": "CRA-396"
+  },
+  "tides": {
+   "functions": 23,
+   "top_limit": 896,
+   "top_name": "delay_notice_011",
+   "top_rule": "TID-763"
+  },
+  "manifests": {
+   "functions": 23,
+   "top_limit": 806,
+   "top_name": "price_batch_005",
+   "top_rule": "MAN-809"
+  },
+  "yard": {
+   "functions": 23,
+   "top_limit": 868,
+   "top_name": "split_shift_018",
+   "top_rule": "YAR-982"
+  },
+  "gates": {
+   "functions": 23,
+   "top_limit": 883,
+   "top_name": "assign_draft_001",
+   "top_rule": "GAT-652"
+  },
+  "reefers": {
+   "functions": 23,
+   "top_limit": 859,
+   "top_name": "merge_slot_002",
+   "top_rule": "REE-677"
+  },
+  "bunkering": {
+   "functions": 23,
+   "top_limit": 900,
+   "top_name": "delay_quota_008",
+   "top_rule": "BUN-969"
+  },
+  "dredging": {
+   "functions": 23,
+   "top_limit": 890,
+   "top_name": "plan_hold_010",
+   "top_rule": "DRE-262"
+  }
+ },
+ "followups": [
+  {
+   "module": "yard",
+   "name": "price_lane_008",
+   "key": "metres",
+   "threshold": 10265,
+   "status": "over"
+  },
+  {
+   "module": "manifests",
+   "name": "delay_gap_014",
+   "key": "tonnes",
+   "threshold": 2632,
+   "status": "blocked"
+  },
+  {
+   "module": "reefers",
+   "name": "assign_shift_014",
+   "key": "metres",
+   "threshold": 7329,
+   "status": "over"
+  },
+  {
+   "module": "berths",
+   "name": "split_quota_008",
+   "key": "tonnes",
+   "threshold": 1790,
+   "status": "amber"
+  },
+  {
+   "module": "tides",
+   "name": "assign_gap_007",
+   "key": "slots",
+   "threshold": 15920,
+   "status": "blocked"
+  },
+  {
+   "module": "bunkering",
+   "name": "flag_shift_004",
+   "key": "tonnes",
+   "threshold": 14148,
+   "status": "red"
+  },
+  {
+   "module": "cranes",
+   "name": "plan_gap_019",
+   "key": "draft_cm",
+   "threshold": 9778,
+   "status": "red"
+  },
+  {
+   "module": "tugs",
+   "name": "split_shift_002",
+   "key": "metres",
+   "threshold": 17313,
+   "status": "over"
+  },
+  {
+   "module": "pilots",
+   "name": "delay_call_009",
+   "key": "minutes",
+   "threshold": 7717,
+   "status": "blocked"
+  },
+  {
+   "module": "dredging",
+   "name": "price_gap_012",
+   "key": "metres",
+   "threshold": 11365,
+   "status": "over"
+  }
+ ],
+ "read12": [
+  "berths",
+  "vessels",
+  "pilots",
+  "tugs",
+  "cranes",
+  "tides",
+  "manifests",
+  "yard",
+  "gates",
+  "reefers",
+  "bunkering",
+  "dredging"
+ ],
+ "repo": {
+  "modules": 16,
+  "lines": 600
+ }
+}

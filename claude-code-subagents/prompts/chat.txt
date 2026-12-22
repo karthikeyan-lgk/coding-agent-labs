@@ -1,0 +1,12 @@
+# turn 1: the large read; turns 2-11: follow-ups
+Read these 12 modules in src/berthline/ in full (the whole file, not a search): berths.py, vessels.py, pilots.py, tugs.py, cranes.py, tides.py, manifests.py, yard.py, gates.py, reefers.py, bunkering.py, dredging.py. I will ask about details in them afterwards. For each module give one table row: the number of functions, and the function with the highest default limit (its name, the limit and its rule ID).
+In yard.py, what does price_lane_008 rank its kept entries by, and above what total does its status change, to what?
+In manifests.py, what does delay_gap_014 rank its kept entries by, and above what total does its status change, to what?
+In reefers.py, what does assign_shift_014 rank its kept entries by, and above what total does its status change, to what?
+In berths.py, what does split_quota_008 rank its kept entries by, and above what total does its status change, to what?
+In tides.py, what does assign_gap_007 rank its kept entries by, and above what total does its status change, to what?
+In bunkering.py, what does flag_shift_004 rank its kept entries by, and above what total does its status change, to what?
+In cranes.py, what does plan_gap_019 rank its kept entries by, and above what total does its status change, to what?
+In tugs.py, what does split_shift_002 rank its kept entries by, and above what total does its status change, to what?
+In pilots.py, what does delay_call_009 rank its kept entries by, and above what total does its status change, to what?
+In dredging.py, what does price_gap_012 rank its kept entries by, and above what total does its status change, to what?

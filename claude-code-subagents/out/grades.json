@@ -1,0 +1,263 @@
+{
+ "small|main|1": {
+  "1": true
+ },
+ "small|sub|1": {
+  "1": true
+ },
+ "chat|main|1": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|sub|1": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|haiku|1": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "small|haiku|1": {
+  "1": true
+ },
+ "small|main|2": {
+  "1": true
+ },
+ "small|sub|2": {
+  "1": true
+ },
+ "small|haiku|2": {
+  "1": true
+ },
+ "small|main|3": {
+  "1": true
+ },
+ "small|sub|3": {
+  "1": true
+ },
+ "small|haiku|3": {
+  "1": true
+ },
+ "chat|main|2": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|sub|2": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|haiku|2": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|main|3": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|sub|3": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ },
+ "chat|haiku|3": {
+  "1": {
+   "berths": true,
+   "vessels": true,
+   "pilots": true,
+   "tugs": true,
+   "cranes": true,
+   "tides": true,
+   "manifests": true,
+   "yard": true,
+   "gates": true,
+   "reefers": true,
+   "bunkering": true,
+   "dredging": true
+  },
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true
+ }
+}

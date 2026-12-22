@@ -1,0 +1,9 @@
+telemetry.json
+transcripts/
+runs/
+debug/
+*.log
+pilot_plugindir/
+vote/
+vote_key.json
+*.jsonl

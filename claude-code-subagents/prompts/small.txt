@@ -1,0 +1,2 @@
+# one lookup in one file
+What is the default limit of split_hold_019 in src/berthline/moorings.py, and which rule does it apply? Answer with the number and the rule ID.

@@ -21,6 +21,7 @@ Runnable labs from the Observability Labs videos on tracing and monitoring AI co
 | [claude-code-skills](claude-code-skills/) | [Claude Code Skills: What Each Skill Really Costs in Tokens](https://www.youtube.com/watch?v=qtfrSUQHUik) |
 | [claude-code-hooks](claude-code-hooks/) | [Why Your Claude Code Setup Is Failing (And How To Fix It)](https://www.youtube.com/watch?v=I-_pQP0OMaU) |
 | [claude-code-plugins](claude-code-plugins/) | [5 Claude Code Plugins: Which Ones Would You Delete?](https://www.youtube.com/watch?v=rRK0wKUo4JE) |
+| [claude-code-subagents](claude-code-subagents/) | [Claude Code Subagents: Genius or Just Expensive?](https://www.youtube.com/watch?v=KsJXA9H9KAo) |
 
 Everything runs locally with Docker. Claude Code telemetry carries your email and account IDs; every lab's
 Collector deletes them before anything is stored.
