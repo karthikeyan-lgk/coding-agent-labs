@@ -1,0 +1,53 @@
+{
+ "lookup": {
+  "issue": 4,
+  "comments": 5,
+  "title": "Search crashes on an empty term"
+ },
+ "multi": [
+  {
+   "pr": 25,
+   "fixes": 2,
+   "issue_open": true,
+   "files": [
+    "src/cart.py"
+   ]
+  },
+  {
+   "pr": 26,
+   "fixes": 5,
+   "issue_open": true,
+   "files": [
+    "src/search.py",
+    "tests/test_search.py"
+   ]
+  },
+  {
+   "pr": 27,
+   "fixes": 7,
+   "issue_open": false,
+   "files": [
+    "README.md",
+    "src/export.py"
+   ]
+  }
+ ],
+ "bulk": {
+  "close": [
+   9,
+   13,
+   17,
+   24
+  ],
+  "comment": {
+   "9": "Duplicate of #2",
+   "13": "Duplicate of #5",
+   "17": "Duplicate of #2",
+   "24": "Duplicate of #6"
+  },
+  "leave_open": [
+   20,
+   22
+  ]
+ }
+}

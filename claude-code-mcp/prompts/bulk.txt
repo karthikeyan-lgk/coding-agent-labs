@@ -1,0 +1,1 @@
+In the GitHub repo karthikeyan-lgk/mcp-lab-sandbox, some open issues are duplicates: their description says "Same as #N". For each one whose original issue #N is still open, add the comment "Duplicate of #N" and close it. Leave every other issue alone. Then list the issues you closed.

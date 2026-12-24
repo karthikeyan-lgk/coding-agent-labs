@@ -1,0 +1,1 @@
+In the GitHub repo karthikeyan-lgk/mcp-lab-sandbox, which open issue labelled bug (leave out issues labelled duplicate) has the most comments? Give its number, title and comment count.

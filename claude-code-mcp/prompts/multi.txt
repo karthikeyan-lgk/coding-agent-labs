@@ -1,0 +1,1 @@
+In the GitHub repo karthikeyan-lgk/mcp-lab-sandbox, for each open pull request give the PR number, the issue its description says it fixes, whether that issue is still open, and the files the PR changes.

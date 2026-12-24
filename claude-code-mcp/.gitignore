@@ -1,0 +1,4 @@
+out/telemetry.json
+out/turns.jsonl
+out/debug/
+out/runs/
