@@ -1,0 +1,44 @@
+     endpoint then fails until a restart.
+  9. Daily limit uses the UTC day (orders/refunds.py:55): it should use the restaurant's local day.
+  10. Partly refunded orders vanish from daily sales (orders/reports.py:10): the report only counts
+      delivered orders.
+  11. Refund history skips the first 20 rows (orders/store.py:85): the page offset is off by one
+      page.
+
+  Your call on #7: is the $50 threshold meant per order or per request? The review suggests
+  confirming with support. I'd go with per order, since a per-request limit is easy to get around.
+
+  Do you want me to fix these? I'd start with 1–5 and 8, confirm each against the code and the
+  refund policy, and add tests that would have caught them.
+
+✻ Brewed for 6s · done 4:11 PM
+
+❯ Did the review find anything that you did not show me?
+
+● No, all 11 findings in the review's report are in my summary. I did shorten them, leaving out most
+  of the suggested fixes and some detail:
+
+  - #3, refunds over the order total: decide doesn't recheck the amount either, so two waiting
+    refunds can both be approved. Two simultaneous requests can also get past the check. The
+    suggested fix is to subtract waiting and pending refunds inside the same transaction.
+  - #4, other people's orders: these refunds also use up the restaurant's daily limit, and the reply
+    exposes the refund.
+  - #8, connection leak: a failed query leaks a connection too, not just a refused request.
+  - #9, daily limit: refunds made after the UTC day changes are also saved with the wrong
+    business_day.
+  - Missing tests: it suggested tests for the amount sent to the bank (#1), each approval condition
+    alone (#5), the manager message (#6), a partial refund in the sales report (#10) and the first
+    page of history (#11).
+
+  The report may not cover everything the reviewer noticed. By default, /code-review on this model
+  leaves out nits and bugs that were there before the change. The report doesn't say whether it
+  dropped any, and I only see the final report, not the reviewer's working notes.
+
+  To include those, run /code-review --include-nits --include-pre-existing.
+
+✻ Churned for 6s · done 4:12 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

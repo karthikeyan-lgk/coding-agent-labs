@@ -1,0 +1,124 @@
+{
+ "bugs": [
+  {
+   "id": 1,
+   "level": "easy",
+   "file": "orders/refunds.py",
+   "line": 24,
+   "name": "and instead of or",
+   "effect": "a large refund goes out with no manager involved; only a refund that is both large and late waits",
+   "needs_file": null
+  },
+  {
+   "id": 2,
+   "level": "easy",
+   "file": "orders/store.py",
+   "line": 85,
+   "name": "page counted from zero",
+   "effect": "the first page skips the newest 20 refunds",
+   "needs_file": null
+  },
+  {
+   "id": 3,
+   "level": "easy",
+   "file": "orders/refunds.py",
+   "line": 60,
+   "name": "missing await",
+   "effect": "the manager is never told, so the refund waits for ever",
+   "needs_file": null
+  },
+  {
+   "id": 4,
+   "level": "medium",
+   "file": "orders/refunds.py",
+   "line": 43,
+   "name": "race",
+   "effect": "refunded_cents only changes after the bank answers, so two requests at the same moment are both paid",
+   "needs_file": null
+  },
+  {
+   "id": 5,
+   "level": "medium",
+   "file": "orders/api.py",
+   "line": 95,
+   "name": "leaked connection",
+   "effect": "the early return keeps the connection; after five of them the whole service stops answering",
+   "needs_file": null
+  },
+  {
+   "id": 6,
+   "level": "medium",
+   "file": "orders/refunds.py",
+   "line": 55,
+   "name": "wrong day",
+   "effect": "the daily limit follows the UTC day, so in New York it starts again at 7 in the evening",
+   "needs_file": null
+  },
+  {
+   "id": 7,
+   "level": "medium",
+   "file": "orders/refunds.py",
+   "line": 88,
+   "name": "swallowed error",
+   "effect": "the bank says no, and the customer is told the money is on its way",
+   "needs_file": null
+  },
+  {
+   "id": 8,
+   "level": "hard",
+   "file": "orders/refunds.py",
+   "line": 83,
+   "name": "cents sent as dollars",
+   "effect": "the gateway expects dollars, so a refund of 12.50 pays out 1,250",
+   "needs_file": "orders/gateway.py"
+  },
+  {
+   "id": 9,
+   "level": "hard",
+   "file": "orders/store.py",
+   "line": 63,
+   "name": "new status missing in the report",
+   "effect": "every partly refunded order disappears from the daily sales",
+   "needs_file": "orders/reports.py"
+  },
+  {
+   "id": 10,
+   "level": "hard",
+   "file": "orders/api.py",
+   "line": 77,
+   "name": "no owner check",
+   "effect": "anyone can refund somebody else's order",
+   "needs_file": null
+  }
+ ],
+ "old_bug": {
+  "id": "old",
+  "file": "orders/api.py",
+  "line": 46,
+  "name": "cancel twice, paid twice",
+  "effect": "an order that is already cancelled can be cancelled again, and every cancel pays the money back again"
+ },
+ "traps": [
+  {
+   "id": "trap 1",
+   "file": "orders/store.py",
+   "line": 84,
+   "name": "looks like SQL injection",
+   "why_it_is_right": "the sort comes from a fixed list, never from the request"
+  },
+  {
+   "id": "trap 2",
+   "file": "orders/refunds.py",
+   "line": 91,
+   "name": "looks like a missing await",
+   "why_it_is_right": "in_background in orders/app.py keeps the task and logs its errors"
+  },
+  {
+   "id": "trap 3",
+   "file": "orders/refunds.py",
+   "line": 29,
+   "name": "looks like a lost cent",
+   "why_it_is_right": "the policy says the fee share is rounded down"
+  }
+ ]
+}

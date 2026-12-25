@@ -1,0 +1,44 @@
+[38;2;255;255;255m● [39mThe review of [38;2;177;185;249mpartial-refunds [39mfound 11 issues, all rated important. I haven't checked them against
+  the code myself or changed anything. I'd hold off on merging until they're resolved.
+
+  [1mMoney goes out wrong[0m
+  1. [1m100x payouts [0m([38;2;177;185;249morders/refunds.py:83[39m): [38;2;177;185;249mpay_out [39msends cents to a gateway that expects dollars, so
+     a $13.12 refund goes out as $1,312.00.
+  2. [1mDeclined refunds marked as paid [0m([38;2;177;185;249morders/refunds.py:87[39m): the decline is only logged, then the
+     refund is finished and the customer is told the money is coming.
+  3. [1mRefunds can exceed the order total [0m([38;2;177;185;249morders/refunds.py:43[39m): waiting and pending refunds aren't
+     counted, so a $42 order could pay back up to $84.
+
+  [1mAccess and approval gaps[0m
+
+  4. [1mCustomers can refund other people's orders [0m([38;2;177;185;249morders/api.py:77[39m): [38;2;177;185;249mrequest_refund [39mhas no ownership
+     check.
+  5. [1mManager approval is skipped [0m([38;2;177;185;249morders/refunds.py:24[39m): the large and late conditions are joined
+     with [38;2;177;185;249mand[39m, but the policy needs [38;2;177;185;249mor[39m.
+  6. [1mManagers are never notified [0m([38;2;177;185;249morders/refunds.py:60[39m): the async [38;2;177;185;249mNotifier.manager [39mcall is missing
+     its [38;2;177;185;249mawait[39m.
+  7. [1mSplitting a refund avoids approval [0m([38;2;177;185;249morders/refunds.py:57[39m): two $50 requests on one order each
+     pass without a manager.
+
+  [1mOutage, limits and reporting[0m
+
+  8. [1mConnection leak [0m([38;2;177;185;249morders/api.py:98[39m): five refused history requests use up the pool, and every
+     endpoint then fails until a restart.
+  9. [1mDaily limit uses the UTC day [0m([38;2;177;185;249morders/refunds.py:55[39m): it should use the restaurant's local day.
+  10. [1mPartly refunded orders vanish from daily sales [0m([38;2;177;185;249morders/reports.py:10[39m): the report only counts
+      [38;2;177;185;249mdelivered [39morders.
+  11. [1mRefund history skips the first 20 rows [0m([38;2;177;185;249morders/store.py:85[39m): the page offset is off by one
+      page.
+
+  [1mYour call on #7: [0mis the $50 threshold meant per order or per request? The review suggests
+  confirming with support. I'd go with per order, since a per-request limit is easy to get around.
+
+  Do you want me to fix these? I'd start with 1–5 and 8, confirm each against the code and the
+  refund policy, and add tests that would have caught them.
+
+[38;2;168;168;168m✻ Brewed for 6s · done 4:11 PM[39m
+
+[38;2;136;136;136m────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m❯ 
+[38;2;136;136;136m────────────────────────────────────────────────────────────────────────────────────────────────────
+  [38;2;255;193;7m⏵⏵ auto mode on [38;2;168;168;168m(shift+tab to cycle) · /tasks to see subagents[39m

@@ -1,0 +1,128 @@
+async def order_receipt(app: App, request: Request) -> Response:
+    """GET /orders/{order_id}/receipt"""
+    async with app.pool.transaction() as conn:
+        order = store.get_order(conn, request.params["order_id"])
+        if order.customer_id != request.user_id:
+            return NOT_FOUND
+        restaurant = store.get_restaurant(conn, order.restaurant_id)
+        paid_back = receipts.refunds_paid(conn, order.id)
+    return Response(200, {"receipt": receipts.receipt(order, restaurant, paid_back)})
+
+
+async def choose_slot(app: App, request: Request) -> Response:
+    """POST /orders/{order_id}/slot  {"starts_at": "2026-11-20T18:00:00+00:00"}"""
+    try:
+        starts_at = datetime.fromisoformat(request.body.get("starts_at"))
+    except (TypeError, ValueError):
+        return Response(400, {"error": "starts_at must be a date with a time"})
+    if starts_at.tzinfo is None:
+        return Response(400, {"error": "starts_at must have a time zone"})
+    async with app.pool.transaction() as conn:
+        order = store.get_order(conn, request.params["order_id"])
+        if order.customer_id != request.user_id:
+            return NOT_FOUND
+        restaurant = store.get_restaurant(conn, order.restaurant_id)
+        booked = slots.book(conn, restaurant, order, starts_at, app.now())
+    return Response(200, {"order": order.id, "starts_at": booked.isoformat()})
+
+
+async def rate_order(app: App, request: Request) -> Response:
+    """POST /orders/{order_id}/rating  {"stars": 5, "comment": "still warm"}"""
+    stars = request.body.get("stars")
+    if type(stars) is not int or not 1 <= stars <= 5:
+        return Response(400, {"error": "stars must be a whole number from 1 to 5"})
+    comment = str(request.body.get("comment") or "").strip()[:500]
+    async with app.pool.transaction() as conn:
+        order = store.get_order(conn, request.params["order_id"])
+        if order.customer_id != request.user_id:
+            return NOT_FOUND
+        ratings.rate(conn, order, stars, comment)
+    return Response(201, {"stars": stars, "comment": comment})
+
+
+async def delivery_slots(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/slots?day=2026-11-20"""
+    try:
+        day = date.fromisoformat(request.query.get("day", ""))
+    except ValueError:
+        return Response(400, {"error": "day must look like 2026-11-20"})
+    if abs(day - app.now().date()) > slots.AHEAD + timedelta(days=1):
+        return Response(400, {"error": "you can choose a day in the next two weeks"})
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        free = slots.free_slots(conn, restaurant, day, app.now())
+    return Response(200, {"slots": [start.isoformat() for start in free]})
+
+
+async def opening_hours(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/hours"""
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        week = hours.load(conn, restaurant.id)
+    return Response(200, week)
+
+
+async def change_opening_hours(app: App, request: Request) -> Response:
+    """PUT /restaurants/{restaurant_id}/hours  {"monday": ["11:00", "21:30"], "tuesday": null, ...}, for managers"""
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        if restaurant.id != request.staff_of:
+            return NOT_FOUND
+        problem = hours.problem(request.body)
+        if problem:
+            return Response(400, {"error": problem})
+        hours.save(conn, restaurant.id, request.body)
+    return Response(200, request.body)
+
+
+async def kitchen_screen(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/kitchen, for the staff"""
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        if restaurant.id != request.staff_of:
+            return NOT_FOUND
+        orders = kitchen.open_orders(conn, restaurant, app.now())
+    return Response(200, {"orders": orders})
+
+
+async def menu_page(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/menu"""
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        dishes = menu.by_category(conn, restaurant.id)
+    return Response(200, {"menu": dishes})
+
+
+async def import_menu(app: App, request: Request) -> Response:
+    """PUT /restaurants/{restaurant_id}/menu  {"csv": "name,price,category,available\\n..."}, for managers"""
+    text = request.body.get("csv")
+    if not isinstance(text, str):
+        return Response(400, {"error": "send the file as text in csv"})
+    dishes, problems = menu.parse(text)
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        if restaurant.id != request.staff_of:
+            return NOT_FOUND
+        if problems:
+            return Response(400, {"error": "the menu was not changed", "problems": problems[:20]})
+        menu.replace(conn, restaurant.id, dishes)
+    return Response(200, {"dishes": len(dishes)})
+
+
+async def ratings_page(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/ratings"""
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        body = ratings.summary(conn, restaurant.id)
+        body["latest"] = ratings.latest(conn, restaurant.id)
+    return Response(200, body)
+
+
+async def stamp_card(app: App, request: Request) -> Response:
+    """GET /restaurants/{restaurant_id}/stamps, for the signed-in customer"""
+    if request.user_id is None:
+        return NOT_FOUND
+    async with app.pool.transaction() as conn:
+        restaurant = store.get_restaurant(conn, request.params["restaurant_id"])
+        card = stamps.card(conn, request.user_id, restaurant.id, app.now())
+    return Response(200, card)

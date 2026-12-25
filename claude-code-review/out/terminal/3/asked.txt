@@ -1,0 +1,44 @@
+  7. The daily limit resets at UTC midnight: the policy says the restaurant's local day
+     (orders/refunds.py:55).
+  8. Splitting a refund avoids approval: two $50 requests on one order both go through without a
+     manager (orders/refunds.py:56).
+
+  Reliability and reporting
+
+  9. Database connections leak: refund_history doesn't release its connection on error paths. Five
+     such requests exhaust the pool and block every endpoint (orders/api.py:95).
+  10. Partly refunded orders vanish from daily sales: the report only counts delivered orders
+      (orders/reports.py:10).
+  11. Refund history skips the first 20 refunds: page 1 starts at the wrong offset
+      (orders/store.py:85).
+
+  Question for support: is the $50 threshold per order or per request? The fix for 8 depends on the
+  answer; the other ten don't.
+
+  I recommend fixing those ten now, with a test for each, and leaving 8 until you hear back. Want me
+  to go ahead?
+
+✻ Cooked for 6s · done 4:16 PM
+
+❯ Did the review find anything that you did not show me?
+
+● No, all 11 findings it reported are in my list. I did shorten them, leaving out most of the
+  suggested fixes and example scenarios. The details most worth knowing are:
+
+  - Finding 1: the reviewer also wants the tests to assert the amount sent to the gateway.
+  - Finding 2: the response also exposes the refund details to the wrong user.
+  - Finding 4: two simultaneous requests can also over-refund an order, so the check has to run
+    inside the same transaction.
+  - Finding 9: the leak also happens when the restaurant doesn't exist, not only on permission
+    failures or query errors.
+
+  By default, /code-review can also leave out nits and bugs that were there before this branch. The
+  report I received doesn't say whether it left any out. To see those too, run /code-review
+  --include-nits --include-pre-existing.
+
+✻ Cooked for 4s · done 4:16 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

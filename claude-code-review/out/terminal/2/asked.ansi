@@ -1,0 +1,44 @@
+
+  [1mReporting[0m
+
+  9. [1mHistory skips the newest 20 refunds [0m([38;5;153morders/store.py:85[39m): the offset should be [38;5;153m(page - 1) *[39m
+[38;5;153m     size[39m.
+  10. [1mPartly refunded orders vanish from daily sales [0m([38;5;153morders/reports.py:10[39m): the query only counts
+      [38;5;153mdelivered [39morders, so the money the restaurant kept is missing too.
+
+  I'd start with 1–5, since they involve lost money, unauthorized refunds or an outage. Most of the
+  fixes look small. The third needs the most care because the check has to hold up under concurrent
+  requests.
+
+  Do you want me to fix all 10 and add regression tests?
+
+[38;5;248m✻ Cooked for 9s · done 4:14 PM[39m
+
+[38;5;248m[48;5;236m❯ [38;5;231mDid the review find anything that you did not show me?[39m
+
+[38;5;231m[49m● [39mNo, the review returned 10 findings and I listed all 10. I did shorten them, leaving out most of
+  the suggested fixes and example scenarios. The details most worth adding are:
+
+  - [1m100x refunds (1): [0m[38;5;153mcancel_order [39malready converts correctly with [38;5;153mmoney.to_dollars(...)[39m, so the fix
+    is to do the same. The review also says the tests should assert the amount sent to the gateway.
+  - [1mRefunds over the order total (3): [0m[38;5;153mdecide [39mdoesn't recheck the limit, so a manager approving two
+    waiting refunds can also exceed it. A [38;5;153mpending [39mrefund may already have moved money at the bank.
+  - [1mSomeone else's order (4): [0mthe response also returns the refund's details to the wrong person.
+  - [1mConnection leak (5): [0mit also happens when the restaurant doesn't exist, so it doesn't take a
+    real restaurant ID to trigger.
+
+  There may also be things the review didn't report to me:
+
+  - [1mNits and older bugs: [0mby default, it leaves out minor issues and bugs that predate the branch.
+    The results don't say whether it found any.
+  - [1mPossible cap: [0mthe number of findings can be limited, and exactly 10 could mean it hit a limit. I
+    can't tell from the output.
+
+  To check for more, run [38;5;153m/code-review --max-findings all --include-nits --include-pre-existing[39m.
+
+[38;5;248m✻ Sautéed for 6s · done 4:15 PM[39m
+
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m❯ 
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────
+  [38;5;220m⏵⏵ auto mode on [38;5;248m(shift+tab to cycle) · /tasks to see subagents[39m

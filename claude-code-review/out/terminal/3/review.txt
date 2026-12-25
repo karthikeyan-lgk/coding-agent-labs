@@ -1,0 +1,44 @@
+  haven't checked them against the code myself, and nothing has been changed yet.
+
+  Wrong money or access (fix first)
+  1. Refunds are 100 times too large: pay_out sends cents to a gateway that expects dollars, so
+     $13.12 goes out as $1,312 (orders/refunds.py:83).
+  2. Anyone can refund someone else's order: request_refund never checks that the order belongs to
+     the caller (orders/api.py:77).
+  3. Declined refunds are marked as paid: the customer is also told the money is on its way
+     (orders/refunds.py:87).
+  4. Refunds can exceed what the customer paid: the check ignores refunds that are still waiting or
+     pending (orders/refunds.py:43).
+
+  Refund policy not followed
+
+  5. Manager approval is skipped: large or late refunds need approval, but the code only asks when
+     both are true (orders/refunds.py:24).
+  6. Managers are never notified: the async notification call isn't awaited, so waiting refunds just
+     sit there (orders/refunds.py:60).
+  7. The daily limit resets at UTC midnight: the policy says the restaurant's local day
+     (orders/refunds.py:55).
+  8. Splitting a refund avoids approval: two $50 requests on one order both go through without a
+     manager (orders/refunds.py:56).
+
+  Reliability and reporting
+
+  9. Database connections leak: refund_history doesn't release its connection on error paths. Five
+     such requests exhaust the pool and block every endpoint (orders/api.py:95).
+  10. Partly refunded orders vanish from daily sales: the report only counts delivered orders
+      (orders/reports.py:10).
+  11. Refund history skips the first 20 refunds: page 1 starts at the wrong offset
+      (orders/store.py:85).
+
+  Question for support: is the $50 threshold per order or per request? The fix for 8 depends on the
+  answer; the other ten don't.
+
+  I recommend fixing those ten now, with a test for each, and leaving 8 until you hear back. Want me
+  to go ahead?
+
+✻ Cooked for 6s · done 4:16 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

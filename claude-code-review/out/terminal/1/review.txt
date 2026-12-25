@@ -1,0 +1,44 @@
+● The review of partial-refunds found 11 issues, all rated important. I haven't checked them against
+  the code myself or changed anything. I'd hold off on merging until they're resolved.
+
+  Money goes out wrong
+  1. 100x payouts (orders/refunds.py:83): pay_out sends cents to a gateway that expects dollars, so
+     a $13.12 refund goes out as $1,312.00.
+  2. Declined refunds marked as paid (orders/refunds.py:87): the decline is only logged, then the
+     refund is finished and the customer is told the money is coming.
+  3. Refunds can exceed the order total (orders/refunds.py:43): waiting and pending refunds aren't
+     counted, so a $42 order could pay back up to $84.
+
+  Access and approval gaps
+
+  4. Customers can refund other people's orders (orders/api.py:77): request_refund has no ownership
+     check.
+  5. Manager approval is skipped (orders/refunds.py:24): the large and late conditions are joined
+     with and, but the policy needs or.
+  6. Managers are never notified (orders/refunds.py:60): the async Notifier.manager call is missing
+     its await.
+  7. Splitting a refund avoids approval (orders/refunds.py:57): two $50 requests on one order each
+     pass without a manager.
+
+  Outage, limits and reporting
+
+  8. Connection leak (orders/api.py:98): five refused history requests use up the pool, and every
+     endpoint then fails until a restart.
+  9. Daily limit uses the UTC day (orders/refunds.py:55): it should use the restaurant's local day.
+  10. Partly refunded orders vanish from daily sales (orders/reports.py:10): the report only counts
+      delivered orders.
+  11. Refund history skips the first 20 rows (orders/store.py:85): the page offset is off by one
+      page.
+
+  Your call on #7: is the $50 threshold meant per order or per request? The review suggests
+  confirming with support. I'd go with per order, since a per-request limit is easy to get around.
+
+  Do you want me to fix these? I'd start with 1–5 and 8, confirm each against the code and the
+  refund policy, and add tests that would have caught them.
+
+✻ Brewed for 6s · done 4:11 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

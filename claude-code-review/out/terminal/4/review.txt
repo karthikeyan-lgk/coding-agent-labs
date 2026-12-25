@@ -1,0 +1,44 @@
+  against the code myself, and nothing has been changed.
+
+  Wrong payouts or access
+  1. Refunds are 100 times too large (orders/refunds.py:83): pay_out passes cents to a gateway that
+     expects dollars, so $13.12 is sent as $1,312.00.
+  2. Anyone can refund another customer's order (orders/api.py:77): the order's owner is never
+     checked.
+  3. Declined refunds are marked as paid (orders/refunds.py:87): the handler only logs the decline,
+     and the customer is told the money is on its way.
+  4. Refunds can add up to more than the order total (orders/refunds.py:43): waiting and pending
+     refunds aren't counted, so overlapping requests all pass.
+
+  Refund policy not followed
+
+  5. Manager approval is skipped (orders/refunds.py:24): the "large" and "late" conditions are
+     joined with and, but the policy needs or.
+  6. Splitting a request avoids the $50 limit (orders/refunds.py:57): only the new amount is
+     checked. Confirm with support that the limit is meant per order.
+  7. The daily limit resets on the UTC day (orders/refunds.py:55): it should use the restaurant's
+     local day.
+
+  Reliability and reporting
+
+  8. Managers are never notified (orders/refunds.py:60): the Notifier.manager coroutine is never
+     awaited.
+  9. Failed history requests leak connections (orders/api.py:95): five of them use up the pool and
+     block every endpoint until a restart.
+  10. Sales reports drop partly refunded orders (orders/reports.py:10): daily_sales only counts
+      orders with status delivered.
+  11. Refund history skips the first 20 entries (orders/store.py:85): pages start at 1, but the
+      offset is page * size.
+
+  Most of these are small fixes. The over-refund issue (4) needs the most care, because the check
+  has to run inside the transaction and handle simultaneous requests.
+
+  Do you want me to fix them? I'd start with 1–4, add a regression test for each fix, and treat the
+  $50 limit as per order unless you say otherwise.
+
+✻ Churned for 8s · done 4:18 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ fix them all and add regression tests
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

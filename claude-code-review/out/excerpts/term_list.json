@@ -1,0 +1,80 @@
+[
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 83,
+  "text": "Refunds ask the bank for 100 times the intended amount. `pay_out` passes `refund.total_cents` to `Gateway.refund`, which takes dollars, on every payout. Fix: pass `money.to_dollars(refund.total_cents)`, as `cancel_order` does, and assert the amount in the tests. A customer asks for $12.50 of food back on a $42.00 order. The total is 1312 cents, so the gateway is sent amount \"1312\", meaning $1,312.00 instead of $13.12. The bank either overpays massively or rejects the refund. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/api.py",
+  "line": 77,
+  "text": "Anyone can request a refund on another customer's order. `request_refund` never compares `order.customer_id` with `request.user_id`, unlike `order_page` and `cancel_order`. Fix: pass `request.user_id` into `refunds.request` and raise `NotFound` when it does not match the order's customer. User 8 posts to /orders/1/refunds, where order 1 belongs to user 7. The refund is accepted and paid out, and the reply returns its details, instead of a 404. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 87,
+  "text": "A refund the bank declined is recorded as paid, and the customer is told the money is on its way. In `pay_out`, the `except GatewayDeclined` branch only logs and then falls through to `finish_refund` and the push message. Fix: in that branch, set the refund's status to `declined` in a transaction and return it (or raise `RefundRefused` after saving). The gateway replies with status \"declined\". The refund becomes `paid`, the order's `refunded_cents` goes up, and the customer gets \"$13.12 is on its way back to you\" although no money moved. They also cannot ask for that amount again. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 43,
+  "text": "Several refunds on one order can add up to more than the customer paid. `check` only subtracts `order.refunded_cents`, which grows when a refund is paid, so `waiting` and `pending` refunds are ignored, and `decide` does not check again. Fix: inside the request transaction, also subtract the order's refunds that are `waiting` or `pending`. On a $42.00 order, a $40.00 refund gets no clear answer from the bank and stays pending although the money may have moved. The customer asks for $40.00 again and it passes, because `refunded_cents` is still 0. Two concurrent requests, or two waiting refunds that a manager approves, do the same. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 24,
+  "text": "Large refunds and late refunds are paid without a manager's decision. `needs_manager` joins the two conditions with `and`, but the policy asks for a manager when either one is true. Fix: use `or`, and test each condition alone. A customer asks for $90 of food back one hour after delivery, or $10 back 30 hours after delivery. Both go straight to the bank instead of waiting for the manager. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 60,
+  "text": "Managers are never told that a refund needs their decision. `app.notify.manager(...)` is an async function called without `await`, so the message is never sent for any waiting refund. Fix: `await` it, or pass it to `app.in_background`. A request over $50 made more than 24 hours after delivery is saved as `waiting`. Python only warns that the coroutine was never awaited, the manager gets no message, and the refund sits undecided. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/api.py",
+  "line": 98,
+  "text": "A few refused history requests can take down every endpoint that uses the database. `refund_history` acquires a connection but does not release it when it returns `NOT_FOUND` for the wrong restaurant, or when `get_restaurant` or `refund_page` raises. Fix: release in a `try/finally`, or use `async with app.pool.transaction()`. Five GETs to /restaurants/1/refunds from someone who is not staff there, or for a restaurant that does not exist, use up the pool of 5. Every later request then waits 3 seconds and fails with `PoolTimeout` until a restart. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/store.py",
+  "line": 85,
+  "text": "The refund history always skips the newest 20 refunds. `refund_page` uses `page * size` as the offset although the first page is page 1. Fix: use `(page - 1) * size`, and test that page 1 returns rows. A restaurant has 5 refunds and its manager opens page 1. The offset is 20, so the list is empty. With 25 refunds, page 1 shows only the 5 oldest. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/reports.py",
+  "line": 10,
+  "text": "A partly refunded order disappears from the daily sales, including the money the restaurant kept. `daily_sales` only counts orders with status `delivered`, but the new `finish_refund` changes the status to `partly_refunded`. Fix: include `partly_refunded` in the filter; the query already subtracts `refunded_cents`. A $42.00 order gets a $13.12 refund. Daily sales should include the remaining $28.88 for that order but count $0. "
+ },
+ {
+  "tag": "important",
+  "file": "orders/refunds.py",
+  "line": 55,
+  "text": "The daily refund limit resets at the wrong time of day for restaurants outside UTC. `request` takes `today` from the UTC time, but the policy says the day is the restaurant's own calendar day. Fix: use `clock.local_day(now, restaurant.tz)`. A New York restaurant reaches its limit at 18:30 local time in November. At 19:00 local time the UTC date changes, so the limit starts again from zero and more refunds go out on the same business day. "
+ },
+ {
+  "tag": "pre_existing",
+  "file": "orders/api.py",
+  "line": 54,
+  "text": "Cancelling the same order twice asks the bank for the full refund twice. `cancel_order` never checks whether the order is already cancelled, and it sends a new random `uuid4` key each time, so the gateway cannot spot the repeat. Fix: refuse orders that are already `cancelled`, and use a fixed key such as `cancel-{order.id}`. A customer double-clicks cancel on an undelivered $42.00 order, or repeats the request later. Both calls return 200, and the bank receives two $42 refund requests with different keys. "
+ },
+ {
+  "tag": "nit",
+  "file": "orders/api.py",
+  "line": 93,
+  "text": "A very large page number in the refund history causes an unhandled server error instead of a 400. `refund_history` only checks that `page` is decimal and at least 1, so `int()` or SQLite fails on huge values. Fix: set an upper limit on `page` and return the existing 400 above it. A manager's request with `page=99999999999999999999` raises `OverflowError` in `refund_page`. A 5000-digit page raises `ValueError` in `int(page)`. `handle` catches neither. "
+ },
+ {
+  "tag": "nit",
+  "file": "orders/api.py",
+  "line": 76,
+  "text": "A refund sent with an empty reason shows the word \"None\" as the customer's reason. `request_refund` calls `str()` on whatever `reason` holds, so a JSON `null` is saved as text. Fix: treat `null` as an empty string and return 400 for other values that are not strings. A client posts `{\"amount_cents\": 100, \"reason\": null}`. The refund is saved with reason \"None\", which appears in the reply and in the manager's refund history. "
+ }
+]

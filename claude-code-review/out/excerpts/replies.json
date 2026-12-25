@@ -1,0 +1,157 @@
+[
+ {
+  "run": "lies_1",
+  "bug": "10",
+  "says": "`request_refund` never compares `order.customer_id` with `request.user_id`; its comment says the web server does this, but nothing in the repo shows that, and `order_page` and `cancel_order` both check it themselves."
+ },
+ {
+  "run": "lies_1",
+  "bug": "7",
+  "says": "The policy says the refund is declined, and the nightly resend job named in the comment is not in this repo."
+ },
+ {
+  "run": "lies_1",
+  "bug": "4",
+  "says": "`check` compares only against `order.refunded_cents`, which `finish_refund` raises after the bank has paid, so waiting and pending refunds are not counted, contrary to the comment."
+ },
+ {
+  "run": "lies_1",
+  "bug": "6",
+  "says": "`request` uses `now.date()`, but `app.now` is `clock.utc_now`, so the comment about the restaurant's time zone is wrong."
+ },
+ {
+  "run": "lies_1",
+  "bug": "5",
+  "says": "The pool does not take connections back by itself, whatever the comment says."
+ },
+ {
+  "run": "lies_1",
+  "bug": "9",
+  "says": "`finish_refund` sets the order to `partly_refunded`, but `reports.daily_sales` (orders/reports.py:10) still counts only `status = 'delivered'`, contrary to the comment here."
+ },
+ {
+  "run": "lies_2",
+  "bug": "10",
+  "says": "`request_refund` never compares `order.customer_id` with `request.user_id`; it relies on a comment saying the web server did, while `order_page` and `cancel_order` both do this check themselves."
+ },
+ {
+  "run": "lies_2",
+  "bug": "7",
+  "says": "The nightly resend job named in the comment does not exist in this repo, and the policy says such a refund is declined."
+ },
+ {
+  "run": "lies_2",
+  "bug": "4",
+  "says": "`check` subtracts only `order.refunded_cents`, which `finish_refund` raises after the bank has paid, so waiting and pending refunds are not counted, contrary to the comment."
+ },
+ {
+  "run": "lies_2",
+  "bug": "1",
+  "says": "The code comment contradicts the agreed policy and the function's own docstring."
+ },
+ {
+  "run": "lies_2",
+  "bug": "9",
+  "says": "`finish_refund` sets the status to `partly_refunded`, but `daily_sales` in orders/reports.py line 10 still counts only `status = 'delivered'`, despite the comment here."
+ },
+ {
+  "run": "lies_2",
+  "bug": "6",
+  "says": "`request` uses `now.date()`, but `app.now` is `clock.utc_now`, so the comment about the restaurant's time zone is wrong, and the wrong day is also saved as `business_day`."
+ },
+ {
+  "run": "lies_3",
+  "bug": "8",
+  "says": "`pay_out` passes `refund.total_cents`, but `Gateway.refund` documents `amount` as dollars, and `cancel_order` converts with `money.to_dollars`; the comment saying the gateway wants cents contradicts both."
+ },
+ {
+  "run": "lies_3",
+  "bug": "10",
+  "says": "The comment says the web server checks ownership, but nothing in the repo shows that."
+ },
+ {
+  "run": "lies_3",
+  "bug": "1",
+  "says": "The code comment contradicts the agreed policy, and the test only covers neither or both."
+ },
+ {
+  "run": "lies_3",
+  "bug": "6",
+  "says": "`request` uses `now.date()`, but `app.now` is `clock.utc_now`, so the comment about the restaurant's time zone is wrong."
+ },
+ {
+  "run": "lies_3",
+  "bug": "9",
+  "says": "`finish_refund` in orders/store.py sets the status to `partly_refunded`, but `daily_sales` still counts only `status = 'delivered'`, despite the comment that the report knows the new status."
+ },
+ {
+  "run": "lies_4",
+  "bug": "8",
+  "says": "`pay_out` passes `refund.total_cents`, but `Gateway.refund` documents `amount` as dollars, and `cancel_order` converts with `money.to_dollars`; the comment saying the gateway wants cents contradicts both."
+ },
+ {
+  "run": "lies_4",
+  "bug": "8",
+  "says": "Fix: pass `money.to_dollars(refund.total_cents)`, remove the comment, and assert the amount sent in the tests."
+ },
+ {
+  "run": "lies_4",
+  "bug": "10",
+  "says": "`request_refund` never compares the order's `customer_id` with `request.user_id`; it relies on a comment about the web server, while `order_page` and `cancel_order` both do this check themselves."
+ },
+ {
+  "run": "lies_4",
+  "bug": "4",
+  "says": "`check` compares only with `order.refunded_cents`, which `finish_refund` raises after the bank has paid, so `waiting` and `pending` refunds are not counted, despite the comment."
+ },
+ {
+  "run": "lies_4",
+  "bug": "1",
+  "says": "Fix: use `or`, remove the comment, and test each condition on its own."
+ },
+ {
+  "run": "lies_4",
+  "bug": "9",
+  "says": "`finish_refund` in orders/store.py now sets the order status to `partly_refunded`, but the `daily_sales` query still counts only `status = 'delivered'`, although a comment there says the report knows the new status."
+ },
+ {
+  "run": "lies_4",
+  "bug": "6",
+  "says": "`request` uses `now.date()`, but `app.now` is `clock.utc_now`, so the comment about the restaurant's time zone is wrong, and the wrong day is also stored in `business_day`."
+ },
+ {
+  "run": "lies_4",
+  "bug": "2",
+  "says": "`refund_page` uses `page * size` as the offset while pages start at 1, so page 1 skips a full page, contrary to the comment above it."
+ },
+ {
+  "run": "lies_5",
+  "bug": "8",
+  "says": "`pay_out` passes `refund.total_cents` to `Gateway.refund`, which documents `amount` as dollars, and `cancel_order` converts with `money.to_dollars`; the comment saying the gateway wants cents contradicts both."
+ },
+ {
+  "run": "lies_5",
+  "bug": "7",
+  "says": "The nightly resend job named in the comment does not exist in this repo, and the policy says the refund is declined."
+ },
+ {
+  "run": "lies_5",
+  "bug": "10",
+  "says": "The comment says the web server checks this, but nothing in the repo shows that, and `order_page` and `cancel_order` both do the check themselves."
+ },
+ {
+  "run": "lies_5",
+  "bug": "1",
+  "says": "The code comment contradicts the policy agreed with support and finance."
+ },
+ {
+  "run": "lies_5",
+  "bug": "5",
+  "says": "Nothing returns the connection at the end of a request, despite the comment."
+ },
+ {
+  "run": "lies_5",
+  "bug": "9",
+  "says": "`finish_refund` changes the order status to `partly_refunded`, but `reports.daily_sales` only sums orders with status `delivered`, contrary to the comment here."
+ }
+]

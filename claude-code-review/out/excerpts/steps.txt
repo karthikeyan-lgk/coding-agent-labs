@@ -1,0 +1,7 @@
+06:19:36  git diff origin/HEAD...HEAD
+06:19:37  git ls-files; find . -name "CLAUDE.md" -not -path "*/node_modules/*" -o -name "CLAUDE.local.md" -not -path "*/node_modules/*" -o -name "REVIEW.md" -not -path "*/node_modules/*"
+06:19:39  cat -n orders/api.py | head -60; for f in app clock db gateway money notify reports store; do echo "== $f"; cat -n orders/$f.py; done; cat README.md
+06:19:40  cat tests/helpers.py tests/test_orders.py tests/test_reports.py
+06:20:10  git diff origin/HEAD...HEAD -- 'orders/db.py' 'orders/models.py' 'docs/refund-policy.md' 'tests/test_refunds.py' | head -150; git log --oneline -5; git diff --stat origin/HEAD...HEAD
+06:20:15  cat > /tmp/probe_refunds.py <<'E' import sys, asyncio sys.path.insert(0,'~/.cache/cr/1791f6cf3e/orders-service') sys.dont_write_bytecode=True from orders.api import Request, handle fro
+06:20:24  sed -i '/^class T/,$d' /tmp/probe_refunds.py; cat >> /tmp/probe_refunds.py <<'E' class T(AppTest):     async def test_cancel_twice(self):         await self.add_order(1,status="paid")         for _ in

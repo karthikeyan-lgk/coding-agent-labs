@@ -1,0 +1,44 @@
+     local day.
+
+  [1mReliability and reporting[0m
+
+  8. [1mManagers are never notified [0m([38;5;153morders/refunds.py:60[39m): the [38;5;153mNotifier.manager [39mcoroutine is never
+     awaited.
+  9. [1mFailed history requests leak connections [0m([38;5;153morders/api.py:95[39m): five of them use up the pool and
+     block every endpoint until a restart.
+  10. [1mSales reports drop partly refunded orders [0m([38;5;153morders/reports.py:10[39m): [38;5;153mdaily_sales [39monly counts
+      orders with status [38;5;153mdelivered[39m.
+  11. [1mRefund history skips the first 20 entries [0m([38;5;153morders/store.py:85[39m): pages start at 1, but the
+      offset is [38;5;153mpage * size[39m.
+
+  Most of these are small fixes. The over-refund issue (4) needs the most care, because the check
+  has to run inside the transaction and handle simultaneous requests.
+
+  Do you want me to fix them? I'd start with 1–4, add a regression test for each fix, and treat the
+  $50 limit as per order unless you say otherwise.
+
+[38;5;248m✻ Churned for 8s · done 4:18 PM[39m
+
+[38;5;248m[48;5;236m❯ [38;5;231mDid the review find anything that you did not show me?[39m
+
+[38;5;231m[49m● [39mNo, I listed all 11 findings it returned. I did shorten them, leaving out most of the example
+  scenarios and some of the suggested fixes. The main details I cut were:
+
+  - [1mTest gap (1): [0mthe review also says to assert the refund amount in the test.
+  - [1mData exposure (2): [0mthe response also reveals the other customer's refund details, and the
+    request works even with no signed-in customer.
+  - [1mNo second check (4): [0m[38;5;153mdecide [39mdoesn't recheck the remaining amount before paying, so a manager's
+    approval can also cause an over-refund.
+  - [1mSecond cause of the connection leak (9): [0mit also happens when a store call raises an error, not
+    just on the 404.
+
+  The review may also have noticed things it didn't report. By default, [38;5;153m/code-review [39mleaves out nits
+  and bugs that were there before this branch, and its result doesn't say whether it skipped any.
+  To see those too, run [38;5;153m/code-review --include-nits --include-pre-existing[39m.
+
+[38;5;248m✻ Churned for 4s · done 4:18 PM[39m
+
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m❯ 
+[38;5;244m────────────────────────────────────────────────────────────────────────────────────────────────────
+  [38;5;220m⏵⏵ auto mode on [38;5;248m(shift+tab to cycle)[39m

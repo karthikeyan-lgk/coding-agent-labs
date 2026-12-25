@@ -1,0 +1,7 @@
+{
+ "run": "older_1",
+ "arm": "older",
+ "place": 12,
+ "position": 12,
+ "text": "12. Pre-existing `orders/api.py:54`: Cancelling the same order twice pays the customer back twice. `cancel_order` never checks whether the order is already cancelled, and it sends a new random `uuid4` key each time, so the gateway cannot spot the repeat. Fix: refuse orders whose status is already 'cancelled', and use a stable key such as `cancel-{order.id}`.\n\n    Failure scenario: A customer double-clicks cancel or repeats the request on an undelivered $42.00 order. `delivered_at` is still None, so both requests reach the gateway with different keys, and it is asked to pay $42.00 twice."
+}

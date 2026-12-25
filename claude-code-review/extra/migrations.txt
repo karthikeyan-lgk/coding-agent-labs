@@ -1,0 +1,31 @@
+    """CREATE TABLE opening_hours (
+        restaurant_id INTEGER NOT NULL REFERENCES restaurants(id),
+        weekday INTEGER NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+        opens TEXT NOT NULL,
+        closes TEXT NOT NULL,
+        PRIMARY KEY (restaurant_id, weekday)
+    )""",
+    """CREATE TABLE slot_bookings (
+        order_id INTEGER PRIMARY KEY REFERENCES orders(id),
+        restaurant_id INTEGER NOT NULL REFERENCES restaurants(id),
+        starts_at TEXT NOT NULL
+    )""",
+    "CREATE INDEX slot_bookings_by_time ON slot_bookings (restaurant_id, starts_at)",
+    """CREATE TABLE menu_items (
+        id INTEGER PRIMARY KEY,
+        restaurant_id INTEGER NOT NULL REFERENCES restaurants(id),
+        name TEXT NOT NULL,
+        price_cents INTEGER NOT NULL,
+        category TEXT NOT NULL,
+        available INTEGER NOT NULL
+    )""",
+    "CREATE INDEX menu_items_by_restaurant ON menu_items (restaurant_id)",
+    """CREATE TABLE ratings (
+        id INTEGER PRIMARY KEY,
+        order_id INTEGER NOT NULL UNIQUE REFERENCES orders(id),
+        restaurant_id INTEGER NOT NULL REFERENCES restaurants(id),
+        stars INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 5),
+        comment TEXT NOT NULL
+    )""",
+    "CREATE INDEX ratings_by_restaurant ON ratings (restaurant_id)",
+    "CREATE INDEX orders_by_customer ON orders (customer_id, restaurant_id)",

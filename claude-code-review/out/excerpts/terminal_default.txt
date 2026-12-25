@@ -1,0 +1,50 @@
+
+ ▐▛███▛█   Claude Code v2.1.358
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~/.cache/cr/tui1/orders-service
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+❯ /code-review
+  ⎿  Running in the background as @code-review
+
+● Agent "/code-review" finished · 1m 1s
+
+● The review found 11 issues on partial-refunds, all rated important, and I wouldn't merge until they're fixed. I haven't checked the findings against
+  the code myself, and nothing has been changed.
+
+  Wrong money or access
+  1. 100x overpayment (orders/refunds.py:83): pay_out sends cents to a gateway that expects dollars, so a $13.12 refund goes out as $1,312.00.
+  2. Refunds on other customers' orders (orders/api.py:77): nothing checks that the caller owns the order.
+  3. Declined refunds marked as paid (orders/refunds.py:88): the decline is only logged. The customer is then told the money is on its way.
+  4. Refunds can exceed the order total (orders/refunds.py:43): waiting and pending refunds aren't counted, so overlapping requests can all pass.
+
+  Refund policy not followed
+
+  5. Manager approval skipped (orders/refunds.py:24): the check uses and where the policy needs or, so refunds that are only large or only late are
+     paid at once.
+  6. $50 limit avoided by splitting (orders/refunds.py:57): each request is checked alone, ignoring earlier refunds on the order.
+  7. Managers never notified (orders/refunds.py:60): app.notify.manager(...) is missing an await, so no message is sent.
+  8. Daily limit resets at the wrong time (orders/refunds.py:55): it uses midnight UTC, not the restaurant's midnight.
+
+  Outage and reporting
+
+  9. Connection leak (orders/api.py:98): refused or failed history requests never release their connection. Five of them use up the pool, and every
+     endpoint then fails until a restart.
+  10. Sales under-reported (orders/reports.py:9): daily_sales ignores partly_refunded orders, so one partial refund removes the whole order.
+  11. Newest 20 refunds hidden (orders/store.py:85): pages start at 1, but the offset treats them as starting at 0.
+
+  One question for support: is the $50 limit per order or per request? The fix for #6 assumes per order.
+
+  I recommend fixing all of these on this branch, with tests for each, starting with 1–4. Do you want me to go ahead? I can do everything except #6
+  while you confirm the limit.
+
+✻ Churned for 7s · done 11:46 AM
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

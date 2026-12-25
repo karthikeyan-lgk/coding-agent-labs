@@ -1,0 +1,7 @@
+telemetry.json
+runs/
+turns.jsonl
+blind/
+*.log
+terminal/*/session.jsonl
+terminal/*/transcript__*

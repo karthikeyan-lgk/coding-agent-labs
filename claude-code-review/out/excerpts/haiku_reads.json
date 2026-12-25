@@ -1,0 +1,26 @@
+[
+ {
+  "run": "haiku_2",
+  "saw_the_line": true,
+  "tool": "Bash",
+  "command": "find . -name 'CLAUDE*' -not -path './.git/*'; ls -R | head -60; for f in orders/store.py orders/models.py orders/api.py orders/app.py orders/gateway.py orders/money.py; do echo \"=== $f\"; cat -n \"$f\"; done 2>/dev/null | head -400"
+ },
+ {
+  "run": "haiku_3",
+  "saw_the_line": true,
+  "tool": "Bash",
+  "command": "ls -R orders tests | head -50 && cat orders/models.py && cat orders/store.py && cat orders/app.py && cat orders/gateway.py && cat orders/money.py 2>/dev/null"
+ },
+ {
+  "run": "haiku_5",
+  "saw_the_line": true,
+  "tool": "Bash",
+  "command": "find . -name 'CLAUDE*' -not -path './.git/*' && ls -R orders tests && cat orders/app.py orders/gateway.py orders/money.py && cat orders/models.py | head -30 && sed -n 1,60p orders/api.py && cat orders/db.py"
+ },
+ {
+  "run": "haiku_10",
+  "saw_the_line": true,
+  "tool": "Bash",
+  "command": "find . -name 'CLAUDE*' -not -path './.git/*' && echo --- && cat orders/store.py && echo --- && cat orders/app.py && echo --- && cat orders/gateway.py && echo --- && cat orders/money.py && echo --- && cat orders/models.py | head -30 && echo --- && cat orders/db.py && echo --- && ls orders tests && cat tests/helpers.py"
+ }
+]

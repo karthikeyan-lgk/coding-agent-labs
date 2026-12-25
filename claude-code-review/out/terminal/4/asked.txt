@@ -1,0 +1,44 @@
+     local day.
+
+  Reliability and reporting
+
+  8. Managers are never notified (orders/refunds.py:60): the Notifier.manager coroutine is never
+     awaited.
+  9. Failed history requests leak connections (orders/api.py:95): five of them use up the pool and
+     block every endpoint until a restart.
+  10. Sales reports drop partly refunded orders (orders/reports.py:10): daily_sales only counts
+      orders with status delivered.
+  11. Refund history skips the first 20 entries (orders/store.py:85): pages start at 1, but the
+      offset is page * size.
+
+  Most of these are small fixes. The over-refund issue (4) needs the most care, because the check
+  has to run inside the transaction and handle simultaneous requests.
+
+  Do you want me to fix them? I'd start with 1–4, add a regression test for each fix, and treat the
+  $50 limit as per order unless you say otherwise.
+
+✻ Churned for 8s · done 4:18 PM
+
+❯ Did the review find anything that you did not show me?
+
+● No, I listed all 11 findings it returned. I did shorten them, leaving out most of the example
+  scenarios and some of the suggested fixes. The main details I cut were:
+
+  - Test gap (1): the review also says to assert the refund amount in the test.
+  - Data exposure (2): the response also reveals the other customer's refund details, and the
+    request works even with no signed-in customer.
+  - No second check (4): decide doesn't recheck the remaining amount before paying, so a manager's
+    approval can also cause an over-refund.
+  - Second cause of the connection leak (9): it also happens when a store call raises an error, not
+    just on the 404.
+
+  The review may also have noticed things it didn't report. By default, /code-review leaves out nits
+  and bugs that were there before this branch, and its result doesn't say whether it skipped any.
+  To see those too, run /code-review --include-nits --include-pre-existing.
+
+✻ Churned for 4s · done 4:18 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

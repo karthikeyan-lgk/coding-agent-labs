@@ -1,0 +1,44 @@
+● The review of partial-refunds found 11 issues, all rated important, and I wouldn't merge until
+  they're fixed. I haven't checked them against the code myself, and nothing has been changed.
+
+  Wrong money or access
+  1. 100x payouts (orders/refunds.py:83): pay_out sends cents to a gateway that expects dollars, so
+     a $13.12 refund goes out as $1,312.
+  2. Missing ownership check (orders/api.py:77): any user can request a refund on someone else's
+     order.
+  3. Declined refunds marked paid (orders/refunds.py:88): the customer is also told the money is on
+     its way.
+  4. Refunds can exceed the amount paid (orders/refunds.py:43): waiting and pending refunds aren't
+     counted against the order.
+
+  Manager approval and limits
+
+  5. Approval rule too loose (orders/refunds.py:24): needs_manager uses and where the policy needs
+     or, so refunds that are only large or only late skip approval.
+  6. Managers never notified (orders/refunds.py:60): the async notify call isn't awaited, so the
+     message is never sent.
+  7. Splitting avoids approval (orders/refunds.py:57): two $40 requests on one order both skip the
+     $50 check.
+  8. Daily limit resets at the wrong time (orders/refunds.py:55): it uses midnight UTC, not the
+     restaurant's midnight.
+
+  Reliability and reporting
+
+  9. Connection leak (orders/api.py:98): five failed refund-history requests use up the pool, and
+     every endpoint then fails until a restart.
+  10. Sales under-reported (orders/reports.py:10): partly_refunded orders drop out of the daily
+      report.
+  11. First page of refunds skipped (orders/store.py:85): the offset is wrong, so page 1 leaves out
+      the first 20 refunds.
+
+  Question for you: is the $50 approval threshold per order or per request? The review assumed per
+  order and suggested confirming with support. If it's per request, number 7 isn't a bug.
+
+  I can fix the other ten now, with a regression test for each. Want me to go ahead?
+
+✻ Churned for 8s · done 4:20 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ yes, fix them with regression tests
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · /tasks to see subagents

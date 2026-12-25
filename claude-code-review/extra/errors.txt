@@ -1,0 +1,1 @@
+    except (refunds.RefundRefused, slots.SlotRefused, ratings.RatingRefused) as err:
