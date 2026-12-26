@@ -1,0 +1,25 @@
+{
+ "requests": 4089,
+ "same": 4088,
+ "different": [
+  {
+   "lab": "video_builds",
+   "model": "claude-opus-5-5",
+   "reported_usd": 0.1459366,
+   "our_usd": [
+    0.043461
+   ]
+  }
+ ],
+ "models_without_a_price_here": 0,
+ "example": {
+  "lab": "mcp_vs_cli",
+  "model": "claude-opus-5-5",
+  "input_tokens": 2,
+  "cache_creation_tokens": 463,
+  "cache_read_tokens": 61735,
+  "output_tokens": 249,
+  "cost_usd": 0.021039,
+  "cache_ttl": "1h"
+ }
+}

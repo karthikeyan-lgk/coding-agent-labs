@@ -1,0 +1,20 @@
+2026-11-27 to 2026-12-25, used on 29 of 29 days
+  at API prices         $779.35   11,642 answers in 382 sessions
+  a normal day          $25.42   the dearest one $111.12
+  a $20 plan is paid  after 0.8 normal days
+where the money goes
+  saving to the cache    40%
+  rereading the cache    39%
+  answers                21%
+  new input               0%
+new text in a normal answer
+  first of a session    7,878 tokens
+  later                 975 tokens
+stopped by a limit      4 times
+  08 Dec --:--  5-hour   back 09 Dec --:--  16 sessions at work
+  16 Dec --:--  weekly   back 16 Dec --:--  1 session at work
+  18 Dec --:--  5-hour   back 18 Dec --:--  11 sessions at work
+  25 Dec --:--  5-hour   back 25 Dec --:--  41 sessions at work
+five-hour windows
+  one or two sessions at a time   47   stopped in 0
+  three or more at some point     15   stopped in 3
