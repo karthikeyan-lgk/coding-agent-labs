@@ -1,6 +1,6 @@
 # Is Claude Pro worth it for Claude Code? Get your own number
 
-Behind "Is Claude Pro Worth It for Claude Code? I Counted a Whole Month" (Observability Labs). Every number about my month comes
+Behind "Is Claude Pro Worth It? I Used $779 of Claude Code for $20" (Observability Labs). Every number about my month comes
 from `out/my_month.json`, recorded from 27 November to 25 December 2026 on a $20 Claude Pro plan.
 
 ## Your own month, in one command
